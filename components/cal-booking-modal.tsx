@@ -1,0 +1,95 @@
+"use client";
+
+import { useState } from "react";
+import { Calendar, ExternalLink } from "lucide-react";
+import { useTheme } from "next-themes";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { buttonVariants } from "@/components/ui/button";
+import { useHydrated } from "@/components/use-hydrated";
+import { personalData } from "@/data/personal";
+import { cn } from "@/lib/utils";
+
+export function CalBookingModal() {
+  const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const hydrated = useHydrated();
+  const { resolvedTheme } = useTheme();
+
+  const embedTheme = hydrated && resolvedTheme === "light" ? "light" : "dark";
+  const calEmbedUrl = `${personalData.social.cal}?embed=true&theme=${embedTheme}&layout=month_view`;
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (!nextOpen) {
+      setLoaded(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "inline-flex items-center gap-2 text-sm border-zinc-200 bg-transparent text-black hover:bg-zinc-100 dark:border-zinc-800 dark:text-white dark:hover:bg-zinc-900"
+          )}
+        >
+          <Calendar aria-hidden="true" className="h-4 w-4" />
+          Schedule a call
+        </button>
+      </DialogTrigger>
+
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-4xl sm:max-w-4xl gap-0 overflow-hidden border-zinc-200 bg-white p-0 dark:border-zinc-800 dark:bg-zinc-950">
+        <DialogHeader className="flex flex-row items-center justify-between gap-4 border-b border-zinc-200 px-5 py-4 pr-12 text-left dark:border-zinc-800">
+          <div className="space-y-0.5">
+            <DialogTitle className="text-base font-semibold text-black dark:text-white">
+              Schedule a call
+            </DialogTitle>
+            <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+              Pick a time that works for you on Cal.com.
+            </DialogDescription>
+          </div>
+
+          <a
+            href={personalData.social.cal}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-white"
+          >
+            Open in Cal.com
+            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+          </a>
+        </DialogHeader>
+
+        <div className="relative h-[75vh] max-h-[680px] min-h-[480px] w-full bg-white dark:bg-black">
+          {!loaded && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900 dark:border-zinc-700 dark:border-t-zinc-100" />
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Loading booking calendar...
+              </p>
+            </div>
+          )}
+
+          {open && (
+            <iframe
+              src={calEmbedUrl}
+              title={`Schedule a call with ${personalData.name}`}
+              className="h-full w-full border-0"
+              loading="eager"
+              onLoad={() => setLoaded(true)}
+            />
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

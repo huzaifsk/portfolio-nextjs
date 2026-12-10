@@ -30,14 +30,14 @@ export function ExperienceItem({
     <Reveal delay={index * 0.08}>
       <div className="relative flex items-start gap-4 sm:gap-5">
         {/*
-          Timeline spine. Runs from just under this logo down to the top of the
-          next one, bridging the gap created by space-y on the parent. Omitted
-          on the last entry so the line does not dangle.
+          Timeline spine. Connects directly from the bottom edge of this logo
+          box down to the top edge of the next one, bridging the space-y gap
+          and mt-0.5 offset. Omitted on the last entry so the line does not dangle.
         */}
         {!isLast && (
           <span
             aria-hidden="true"
-            className="absolute left-5 sm:left-6 top-[3.25rem] sm:top-[3.75rem] -bottom-8 sm:-bottom-10 lg:-bottom-12 w-px -translate-x-1/2 bg-gradient-to-b from-gray-200 to-gray-200/40 dark:from-gray-800 dark:to-gray-800/40"
+            className="absolute left-5 sm:left-6 top-[2.625rem] sm:top-[3.125rem] -bottom-[2.125rem] sm:-bottom-[2.625rem] lg:-bottom-[3.125rem] w-px -translate-x-1/2 bg-gradient-to-b from-gray-200 to-gray-200/40 dark:from-gray-800 dark:to-gray-800/40"
           />
         )}
 
@@ -53,7 +53,7 @@ export function ExperienceItem({
               alt={`${experience.company} logo`}
               width={48}
               height={48}
-              className="h-full w-full object-contain"
+              className="h-full w-full rounded-sm object-contain"
               loading="lazy"
             />
           </div>

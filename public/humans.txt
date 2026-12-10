@@ -1,0 +1,14 @@
+/* TEAM */
+  Developer: Huzaif Shaikh
+  Role: Frontend Software Engineer
+  Site: https://huzaif-shaikh-portfolio.vercel.app
+  GitHub: https://github.com/huzaifsk
+  LinkedIn: https://www.linkedin.com/in/huzaif-shaikh/
+  X: https://x.com/Huzaif__Shaikh
+  Location: Mumbai, India
+
+/* SITE */
+  Last update: 2026/12/10
+  Language: English
+  Standards: HTML5, CSS3, TypeScript, WCAG 2.1 AA, Schema.org JSON-LD
+  Stack: Next.js, React, Tailwind CSS, Radix UI, Framer Motion

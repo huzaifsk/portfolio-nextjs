@@ -31,28 +31,30 @@ export function Hero() {
         <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm sm:text-normal text-gray-600 dark:text-gray-400">
           <a
             href={`mailto:${personalData.email}`}
+            aria-label={`Email ${personalData.name} at ${personalData.email}`}
             className="flex items-center gap-2 transition-colors hover:text-black dark:hover:text-white"
           >
-            <Mail className="h-3 w-3 sm:h-4 sm:w-4" />
+            <Mail aria-hidden="true" className="h-3 w-3 sm:h-4 sm:w-4" />
             <span className="hidden sm:inline">{personalData.email}</span>
             <span className="sm:hidden">Email</span>
           </a>
-          <span className="text-gray-300 dark:text-gray-700">•</span>
+          <span aria-hidden="true" className="text-gray-300 dark:text-gray-700">•</span>
           {personalData.phone && (
             <>
               <a
                 href={`tel:${personalData.phone}`}
+                aria-label={`Call ${personalData.name} at ${personalData.phone}`}
                 className="flex items-center gap-2 transition-colors hover:text-black dark:hover:text-white"
               >
-                <Phone className="h-3 w-3 sm:h-4 sm:w-4" />
+                <Phone aria-hidden="true" className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">{personalData.phone}</span>
                 <span className="sm:hidden">Call</span>
               </a>
-              <span className="text-gray-300 dark:text-gray-700">•</span>
+              <span aria-hidden="true" className="text-gray-300 dark:text-gray-700">•</span>
             </>
           )}
           <div className="flex items-center gap-2">
-            <MapPin className="h-3 w-3 sm:h-4 sm:w-4" />
+            <MapPin aria-hidden="true" className="h-3 w-3 sm:h-4 sm:w-4" />
             {personalData.location}
           </div>
         </div>
@@ -66,9 +68,9 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-600 dark:text-gray-400 transition-colors hover:text-black dark:hover:text-white"
-              aria-label={social.label}
+              aria-label={`${personalData.name} on ${social.label}`}
             >
-              <SocialIcon kind={social.kind} className="h-4 w-4 sm:h-5 sm:w-5" />
+              <SocialIcon aria-hidden="true" kind={social.kind} className="h-4 w-4 sm:h-5 sm:w-5" />
             </Link>
           ))}
         </div>

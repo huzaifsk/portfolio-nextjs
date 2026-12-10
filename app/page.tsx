@@ -5,64 +5,112 @@ import { Overview } from "@/components/Overview";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Skills } from "@/components/skills";
 import { Hero } from "@/components/hero";
+import { education } from "@/data/education";
 import { personalData } from "@/data/personal";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
 export default function Home() {
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: personalData.name,
-    jobTitle: personalData.role,
-    description: siteConfig.description,
-    image: `${siteConfig.url}/opengraph-image`,
-    email: personalData.email,
-    telephone: personalData.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Mumbai",
-      addressCountry: "IN",
-    },
-    url: siteConfig.url,
-    worksFor: {
-      "@type": "Organization",
-      name: "Metis Labs B.V.",
-    },
-    knowsAbout: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Redux Toolkit",
-      "Node.js",
-      "Web Performance",
-      "Web Accessibility",
-    ],
-    sameAs: [
-      personalData.social.github,
-      personalData.social.linkedin,
-      personalData.social.twitter,
-    ],
-  };
+  const personId = `${siteConfig.url}/#person`;
+  const websiteId = `${siteConfig.url}/#website`;
+  const profilePageId = `${siteConfig.url}/#profilepage`;
 
-  const websiteJsonLd = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    description: siteConfig.description,
-  };
-
-  const itemListJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: projects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: project.title,
-      url: project.link ?? project.github ?? siteConfig.url,
-      description: project.summary,
-    })),
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: personalData.name,
+        givenName: "Huzaif",
+        familyName: "Shaikh",
+        jobTitle: personalData.role,
+        description: siteConfig.description,
+        image: `${siteConfig.url}${siteConfig.ogImage}`,
+        email: personalData.email,
+        telephone: personalData.phone,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Mumbai",
+          addressRegion: "Maharashtra",
+          addressCountry: "IN",
+        },
+        url: siteConfig.url,
+        mainEntityOfPage: { "@id": profilePageId },
+        worksFor: {
+          "@type": "Organization",
+          name: "The Branding Club",
+        },
+        alumniOf: education.map((edu) => ({
+          "@type": "CollegeOrUniversity",
+          name: edu.institution,
+        })),
+        knowsAbout: [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Redux Toolkit",
+          "Tailwind CSS",
+          "Node.js",
+          "Web Performance",
+          "Core Web Vitals",
+          "Web Accessibility (WCAG 2.1 AA)",
+          "Technical SEO",
+        ],
+        sameAs: [
+          personalData.social.github,
+          personalData.social.linkedin,
+          personalData.social.twitter,
+          "https://linktr.ee/huzaif_shaikh",
+          personalData.social.cal,
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        description: siteConfig.description,
+        inLanguage: "en-US",
+        author: { "@id": personId },
+        publisher: { "@id": personId },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": profilePageId,
+        url: siteConfig.url,
+        name: siteConfig.title,
+        description: siteConfig.description,
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": personId },
+        about: { "@id": personId },
+        dateModified: "2026-12-10",
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${siteConfig.url}/#projects`,
+        name: "Selected Projects by Huzaif Shaikh",
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.title,
+            description: project.description,
+            abstract: project.summary,
+            url: project.link ?? project.github ?? siteConfig.url,
+            ...(project.github ? { sameAs: project.github } : {}),
+            dateCreated: project.year,
+            keywords: project.tags.join(", "),
+            creator: { "@id": personId },
+            ...(project.image
+              ? { image: `${siteConfig.url}${project.image}` }
+              : {}),
+          },
+        })),
+      },
+    ],
   };
 
   return (
@@ -70,7 +118,7 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([personJsonLd, websiteJsonLd, itemListJsonLd]),
+          __html: JSON.stringify(jsonLd),
         }}
       />
       <Hero />

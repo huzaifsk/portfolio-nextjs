@@ -6,10 +6,10 @@ import { SectionHeading } from "@/components/ui/section-heading";
 // Helper function to get company logo
 const getCompanyLogo = (company: string) => {
   const logoMap: { [key: string]: string } = {
-    'Metis Labs B.V.': '/metis.png',
-    'Wolves & Company': '/wolves.png',
-    'EdgeCRM': '/edge.jpeg',
-    'IlmTech Solutions': '/ilmtec.png'
+    'The Branding Club': '/branding-club.webp',
+    'Wolves & Company': '/wolves.webp',
+    'EdgeCRM': '/edge.webp',
+    'IlmTech Solutions': '/ilmtec.webp'
   };
 
   return logoMap[company] || '/default-company.png';

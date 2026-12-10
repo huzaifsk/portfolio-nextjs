@@ -19,6 +19,8 @@ export const personalData = {
     linkedin: "https://www.linkedin.com/in/huzaif-shaikh/",
     twitter: "https://x.com/Huzaif__Shaikh",
     email: "huzaifsk12@gmail.com",
+    whatsapp: "https://wa.me/919167296007",
+    cal: "https://cal.com/huzaif-shaikh",
     portfolio: "https://huzaif-shaikh-portfolio.vercel.app/"
   }
 };

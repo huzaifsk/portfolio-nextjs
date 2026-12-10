@@ -3,9 +3,10 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PageWrapper } from "@/components/page-wrapper";
 import { Analytics } from "@vercel/analytics/next";
-import { defaultMetadata } from "@/data/site";
+import { defaultMetadata, defaultViewport } from "@/data/site";
 
 export const metadata = defaultMetadata;
+export const viewport = defaultViewport;
 
 export default function RootLayout({
   children,

@@ -1,12 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-
-const DockNavigation = dynamic(
-  () => import("@/components/dock-navigation").then((mod) => mod.DockNavigation),
-  { ssr: false }
-);
+import { useEffect, useState, type ComponentType } from "react";
 
 type IdleWindow = Window & {
   requestIdleCallback?: (callback: () => void) => number;
@@ -14,29 +8,34 @@ type IdleWindow = Window & {
 };
 
 export function DeferredDock() {
-  const [showDock, setShowDock] = useState(false);
+  const [DockComp, setDockComp] = useState<ComponentType | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     const idleWindow = window as IdleWindow;
 
-    if (idleWindow.requestIdleCallback) {
-      const idleId = idleWindow.requestIdleCallback(() => {
-        setShowDock(true);
+    const loadDock = () => {
+      import("@/components/dock-navigation").then((mod) => {
+        if (!cancelled) {
+          setDockComp(() => mod.DockNavigation);
+        }
       });
+    };
 
+    if (idleWindow.requestIdleCallback) {
+      const idleId = idleWindow.requestIdleCallback(loadDock);
       return () => {
+        cancelled = true;
         idleWindow.cancelIdleCallback?.(idleId);
       };
     }
 
-    const timeoutId = window.setTimeout(() => {
-      setShowDock(true);
-    }, 1200);
-
+    const timeoutId = window.setTimeout(loadDock, 1200);
     return () => {
+      cancelled = true;
       window.clearTimeout(timeoutId);
     };
   }, []);
 
-  return showDock ? <DockNavigation /> : null;
+  return DockComp ? <DockComp /> : null;
 }

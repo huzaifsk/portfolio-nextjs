@@ -8,6 +8,7 @@ export interface Project {
   github?: string;
   year: string;
   image?: string;
+  imageAlt?: string;
   role: string;
   impact: string;
   highlights: string[];
@@ -23,7 +24,8 @@ export const projects: Project[] = [
     link: "https://thetraceforge.vercel.app/",
     github: "https://github.com/huzaifsk/TraceForge",
     year: "2025",
-    image: "/traceforge.png",
+    image: "/traceforge.webp",
+    imageAlt: "TraceForge browser monitoring SDK and production error and Core Web Vitals dashboard",
     role: "SDK architecture, dashboard design, and framework integrations",
     impact: "Gives teams production visibility into errors and slow API calls within seconds, without pulling in third-party dependencies or capturing sensitive user data.",
     highlights: [
@@ -42,7 +44,8 @@ export const projects: Project[] = [
     link: "https://component-dextor-io.pages.dev/",
     github: "https://github.com/huzaifsk/component.dextor.io",
     year: "2024",
-    image: "/dextor-v2.png",
+    image: "/dextor-v2.webp",
+    imageAlt: "Dextor Components open-source React and Radix UI component library documentation and interactive playground",
     role: "Library architecture, component design system, docs experience",
     impact: "Published to npm as a major 2.x release, giving frontend teams 52 accessible, themeable components without hand-rolling focus management or ARIA behavior.",
     highlights: [

@@ -33,31 +33,44 @@ export function ProjectsGrid() {
             >
               <article className="space-y-6">
                 {/* Screenshot gets the full container width. */}
-                <Link
-                  href={project.link ?? project.github ?? "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.title}`}
-                  className="block overflow-hidden rounded-xl ring-1 ring-gray-200 dark:ring-gray-800"
-                >
-                  <div className="aspect-[16/10] overflow-hidden bg-gray-50 dark:bg-gray-900">
-                    {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={`${project.title} interface`}
-                        width={1200}
-                        height={750}
-                        sizes="(min-width: 1024px) 60vw, 100vw"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                        priority={index === 0}
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-sm text-gray-400 dark:text-gray-600">
-                        Preview coming soon
-                      </div>
-                    )}
-                  </div>
-                </Link>
+                {(() => {
+                  const projectHref = project.link ?? project.github;
+                  const preview = (
+                    <div className="aspect-[16/10] overflow-hidden bg-gray-50 dark:bg-gray-900">
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={project.imageAlt ?? `${project.title} preview`}
+                          width={1200}
+                          height={750}
+                          sizes="(min-width: 1024px) 60vw, 100vw"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-sm text-gray-400 dark:text-gray-600">
+                          Preview coming soon
+                        </div>
+                      )}
+                    </div>
+                  );
+
+                  return projectHref ? (
+                    <Link
+                      href={projectHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title}`}
+                      className="block overflow-hidden rounded-xl ring-1 ring-gray-200 dark:ring-gray-800"
+                    >
+                      {preview}
+                    </Link>
+                  ) : (
+                    <div className="block overflow-hidden rounded-xl ring-1 ring-gray-200 dark:ring-gray-800">
+                      {preview}
+                    </div>
+                  );
+                })()}
 
                 {/* Title and year on one line, year as plain tabular meta. */}
                 <div className="flex items-baseline justify-between gap-4">
@@ -133,7 +146,7 @@ export function ProjectsGrid() {
                         rel="noopener noreferrer"
                         className="group/link inline-flex items-center gap-1 text-sm font-medium text-black underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-black dark:text-white dark:decoration-gray-700 dark:hover:decoration-white"
                       >
-                        Live site
+                        Live site<span className="sr-only"> for {project.title}</span>
                         <ArrowUpRight
                           aria-hidden="true"
                           className="size-3.5 transition-transform duration-200 ease-out group-hover/link:-translate-y-px group-hover/link:translate-x-px motion-reduce:transition-none"
@@ -147,7 +160,7 @@ export function ProjectsGrid() {
                         rel="noopener noreferrer"
                         className="text-sm text-gray-500 transition-colors hover:text-black dark:text-gray-500 dark:hover:text-white"
                       >
-                        Source
+                        Source<span className="sr-only"> code for {project.title}</span>
                       </Link>
                     )}
                   </div>

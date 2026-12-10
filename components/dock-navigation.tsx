@@ -11,13 +11,14 @@ import { useTheme } from "next-themes";
 import { useHydrated } from "@/components/use-hydrated";
 import { SocialIcon } from "@/components/social-icons";
 import { socialLinks } from "@/data/site";
+import { personalData } from "@/data/personal";
 
 export function DockNavigation() {
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
 
   const navigationItems = [
-    { icon: Home, href: "#home", label: "Home" },
+    { icon: Home, href: "/#home", label: "Home" },
     { icon: Download, href: "/Huzaif_Shaikh_Resume.pdf", label: "Download Resume", external: true },
   ];
 
@@ -28,7 +29,10 @@ export function DockNavigation() {
 
   return (
     <TooltipProvider>
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 sm:mb-4 flex origin-bottom justify-center px-4">
+      <nav
+        aria-label="Quick dock navigation"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 mx-auto mb-3 sm:mb-4 flex origin-bottom justify-center px-4"
+      >
         <Dock direction="middle" className="z-50 pointer-events-auto">
           {/* Navigation Items */}
           {navigationItems.map((item) => (
@@ -102,7 +106,7 @@ export function DockNavigation() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={item.label}
+                    aria-label={`${personalData.name} on ${item.label}`}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
                       "size-12 sm:size-12 rounded-full"
@@ -122,7 +126,7 @@ export function DockNavigation() {
             </DockIcon>
           ))}
         </Dock>
-      </div>
+      </nav>
     </TooltipProvider>
   );
 }

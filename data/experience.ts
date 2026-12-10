@@ -14,7 +14,7 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     id: "1",
-    company: "Metis Labs B.V.",
+    company: "The Branding Club",
     role: "Frontend Engineer",
     period: "Feb 2026 - Present",
     startDate: "2026-02",

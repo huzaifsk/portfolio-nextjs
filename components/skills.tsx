@@ -55,12 +55,12 @@ export function Skills() {
               >
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <div className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg bg-white dark:bg-gray-900/30 border border-gray-100 dark:border-gray-800 sm:border-transparent sm:dark:border-transparent aspect-square min-h-[3rem] sm:min-h-[3.5rem]">
+                    <div className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg bg-white dark:bg-gray-900/30 aspect-square min-h-[3rem] sm:min-h-[3.5rem]">
                       {skill.name === "Express.js" ? (
                         <>
                           <Image 
                             src="/expressjs.svg"
-                            alt={skill.name}
+                            alt={`${skill.name} logo`}
                             width={32}
                             height={32}
                             className="w-6 h-6 sm:w-8 sm:h-8 object-contain dark:hidden"
@@ -68,7 +68,7 @@ export function Skills() {
                           />
                           <Image 
                             src="/expressjs_dark.svg"
-                            alt={skill.name}
+                            alt={`${skill.name} logo`}
                             width={32}
                             height={32}
                             className="w-6 h-6 sm:w-8 sm:h-8 object-contain hidden dark:block"
@@ -79,7 +79,7 @@ export function Skills() {
                         <>
                           <Image 
                             src="/vercel.svg"
-                            alt={skill.name}
+                            alt={`${skill.name} logo`}
                             width={32}
                             height={32}
                             className="w-6 h-6 sm:w-8 sm:h-8 object-contain dark:hidden"
@@ -87,7 +87,7 @@ export function Skills() {
                           />
                           <Image 
                             src="/vercel_dark.svg"
-                            alt={skill.name}
+                            alt={`${skill.name} logo`}
                             width={32}
                             height={32}
                             className="w-6 h-6 sm:w-8 sm:h-8 object-contain hidden dark:block"
@@ -97,7 +97,7 @@ export function Skills() {
                       ) : (
                         <Image 
                           src={skill.icon} 
-                          alt={skill.name}
+                          alt={`${skill.name} logo`}
                           width={32}
                           height={32}
                           className="w-6 h-6 sm:w-8 sm:h-8 object-contain"

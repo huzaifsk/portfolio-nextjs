@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
 /**
@@ -8,18 +9,20 @@ import { siteConfig } from "@/data/site";
  * touch nothing a visitor would notice, tells crawlers nothing useful about
  * actual staleness.
  */
-const LAST_CONTENT_UPDATE = new Date("2026-08-15");
+const LAST_CONTENT_UPDATE = new Date("2026-12-10");
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const projectImages = projects
+    .filter((project) => project.image)
+    .map((project) => `${siteConfig.url}${project.image}`);
+
   return [
     {
       url: siteConfig.url,
       lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: "monthly",
       priority: 1,
-      // Points Google Images at the same photo used for the share card and
-      // favicon, so it can be indexed and surfaced under image search too.
-      images: [`${siteConfig.url}/opengraph-image`],
+      images: [`${siteConfig.url}${siteConfig.ogImage}`, ...projectImages],
     },
   ];
 }
