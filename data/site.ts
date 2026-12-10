@@ -89,6 +89,9 @@ export const defaultMetadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": `${siteConfig.url}/feed.xml`,
+    },
   },
   /*
     Use a static 1200x630 PNG (/og-image.png) for Open Graph and Twitter cards

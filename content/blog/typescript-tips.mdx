@@ -1,149 +1,212 @@
 ---
 title: "TypeScript Tips for React Developers"
 date: "2024-08-10"
-excerpt: "Advanced TypeScript patterns that make your React code more type-safe and maintainable."
+updated: "2026-12-10"
+excerpt: "Practical TypeScript patterns for React and Next.js apps—from discriminated unions and generic components to type-safe polymorphic props."
 tags: ["TypeScript", "React", "Best Practices"]
 ---
 
-# TypeScript Tips for React Developers
+TypeScript pays off most in React applications when it makes invalid UI states impossible to express—not when you spend extra time fighting overly clever generics. Over years of shipping production React and Next.js codebases—including [Dextor Components](/#projects) and [TraceForge](/#projects)—these eight patterns consistently prevent whole classes of runtime bugs while keeping component APIs clean.
 
-After years of writing TypeScript in React applications, I've collected patterns that make code more type-safe and easier to maintain.
+## 1. Use Discriminated Unions for Async and UI State
 
-## 1. Use Discriminated Unions for State
+Modeling async state with independent optional booleans (`isLoading`, `isError`, `data?`) lets impossible combinations slip through—like rendering stale data alongside an error banner. Discriminated unions combined with [TypeScript narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) enforce mutually exclusive states at compile time:
 
-Instead of optional fields, use discriminated unions:
-
-\`\`\`tsx
-// ❌ Hard to know what's valid
-type State = {
-  status: 'idle' | 'loading' | 'success' | 'error';
+```tsx
+// Hard to guarantee valid combinations
+type LegacyState = {
+  status: "idle" | "loading" | "success" | "error";
   data?: User;
   error?: Error;
 };
 
-// ✅ Impossible states are impossible
-type State =
-  | { status: 'idle' }
-  | { status: 'loading' }
-  | { status: 'success'; data: User }
-  | { status: 'error'; error: Error };
-\`\`\`
+// Impossible states cannot exist
+type RequestState<T> =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: T }
+  | { status: "error"; error: Error };
 
-Now TypeScript knows exactly what fields are available in each state.
+function renderProfile(state: RequestState<User>) {
+  switch (state.status) {
+    case "idle":
+    case "loading":
+      return <Skeleton />;
+    case "error":
+      return <ErrorNotice message={state.error.message} />;
+    case "success":
+      return <ProfileCard user={state.data} />;
+  }
+}
+```
 
-## 2. Extract Props with ComponentProps
+Because TypeScript narrows `state` inside each `case`, accessing `state.data` outside `"success"` becomes a compile error automatically.
 
-Need to extend existing component props?
+## 2. Extend Native Elements with `ComponentProps`
 
-\`\`\`tsx
-import { ComponentProps } from 'react';
+When wrapping native HTML elements—a core pattern covered in [Building Design Systems that Scale](/blog/building-design-systems)—use `ComponentProps<"button">` (or `ComponentPropsWithoutRef`) as recommended in the [React TypeScript Guide](https://react.dev/learn/typescript) instead of manually re-declaring `onClick`, `disabled`, or `aria-*` attributes:
 
-type ButtonProps = ComponentProps<'button'> & {
-  variant?: 'primary' | 'secondary';
+```tsx
+import type { ComponentProps } from "react";
+
+type ButtonProps = ComponentProps<"button"> & {
+  variant?: "primary" | "outline";
 };
 
-function Button({ variant = 'primary', ...props }: ButtonProps) {
-  return <button {...props} />;
+export function Button({
+  variant = "primary",
+  className,
+  type = "button",
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={cn(styles[variant], className)}
+      {...props}
+    />
+  );
 }
-\`\`\`
+```
 
-## 3. Type-Safe Event Handlers
+Defaulting `type = "button"` also prevents accidental form submissions inside nested dialogs and forms.
 
-Use React's built-in event types:
+## 3. Keep Event Handlers Strictly Typed
 
-\`\`\`tsx
-function Form() {
+Rely on React's typed synthetic events when extracting callbacks outside JSX so `currentTarget` and `target` retain exact element types:
+
+```tsx
+function ContactForm() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TypeScript knows e.currentTarget is an HTMLFormElement
+    const formData = new FormData(e.currentTarget);
+    // formData safely reads named fields
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // TypeScript knows e.target is an HTMLInputElement
-    console.log(e.target.value);
+    const nextValue = e.target.value;
+    console.log(nextValue);
   };
 
-  return <form onSubmit={handleSubmit}>...</form>;
+  return (
+    <form onSubmit={handleSubmit}>
+      <input name="email" type="email" onChange={handleChange} />
+    </form>
+  );
 }
-\`\`\`
+```
 
-## 4. Generic Components
+## 4. Build Reusable Generic Components
 
-Make reusable components type-safe:
+When rendering lists, tables, or select menus, generic components preserve item types across `options`, `value`, and `onChange` without casting to `any`:
 
-\`\`\`tsx
+```tsx
 interface SelectProps<T> {
-  options: T[];
+  options: readonly T[];
   value: T;
   onChange: (value: T) => void;
   getLabel: (option: T) => string;
 }
 
-function Select<T>({ options, value, onChange, getLabel }: SelectProps<T>) {
+export function Select<T>({
+  options,
+  value,
+  onChange,
+  getLabel,
+}: SelectProps<T>) {
   return (
     <select
       value={getLabel(value)}
       onChange={(e) => {
-        const option = options.find(
-          (o) => getLabel(o) === e.target.value
-        );
-        if (option) onChange(option);
+        const selected = options.find((o) => getLabel(o) === e.target.value);
+        if (selected) onChange(selected);
       }}
     >
-      {options.map((option) => (
-        <option key={getLabel(option)} value={getLabel(option)}>
-          {getLabel(option)}
-        </option>
-      ))}
+      {options.map((option) => {
+        const label = getLabel(option);
+        return (
+          <option key={label} value={label}>
+            {label}
+          </option>
+        );
+      })}
     </select>
   );
 }
-\`\`\`
+```
 
-## 5. Const Assertions
+## 5. Pair `as const` with the `satisfies` Operator
 
-Use `as const` for literal types:
+In configuration files (navigation menus, metadata tables, or theme maps), `as const` preserves exact literal keys, while [`satisfies`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator) validates the shape without widening those literals away:
 
-\`\`\`tsx
-const VARIANTS = ['primary', 'secondary', 'danger'] as const;
-type Variant = typeof VARIANTS[number]; // 'primary' | 'secondary' | 'danger'
-\`\`\`
+```tsx
+interface NavItem {
+  href: string;
+  label: string;
+}
 
-## 6. Utility Types
+export const navItems = [
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+] as const satisfies readonly NavItem[];
 
-Master these built-in utilities:
+type NavHref = (typeof navItems)[number]["href"];
+// "/#about" | "/#projects" | "/blog"
+```
 
-\`\`\`tsx
-// Pick specific props
-type UserName = Pick<User, 'firstName' | 'lastName'>;
+## 6. Leverage Built-in Utility Types (`Pick`, `Omit`, `Record`)
 
-// Make all props optional
-type PartialUser = Partial<User>;
+Derive view-model types from your domain entities using TypeScript's [Utility Types](https://www.typescriptlang.org/docs/handbook/utility-types.html) instead of duplicating interfaces that drift over time:
 
-// Make all props required
-type RequiredUser = Required<User>;
+```tsx
+interface Project {
+  id: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  link?: string;
+}
 
-// Omit specific props
-type UserWithoutPassword = Omit<User, 'password'>;
-\`\`\`
+type ProjectPreview = Pick<Project, "id" | "title" | "summary">;
+type ProjectCreateInput = Omit<Project, "id">;
+type TagCounts = Record<string, number>;
+```
 
-## 7. Type Guards
+## 7. Narrow `unknown` Safely with Custom Type Guards
 
-Create custom type guards:
+In JavaScript, `catch (error)` can receive anything—not just an `Error` instance. Writing small type guards keeps error handling and external API parsing honest:
 
-\`\`\`tsx
+```tsx
 function isError(value: unknown): value is Error {
   return value instanceof Error;
 }
 
 try {
-  // ...
-} catch (error) {
-  if (isError(error)) {
-    // TypeScript knows error is an Error
-    console.log(error.message);
-  }
+  await saveSettings();
+} catch (error: unknown) {
+  const message = isError(error) ? error.message : "Unexpected failure";
+  reportError(message);
 }
-\`\`\`
+```
 
-These patterns have saved me countless hours of debugging and made my code more maintainable. Start incorporating them into your React projects today.
+## 8. Enforce Valid Link vs. Action Props
+
+Never allow a component to silently accept both `href` and action-only button props without clarity. A discriminated union catches invalid mixtures—like a submit button pretending to be an anchor—at compile time:
+
+```tsx
+type ActionControlProps =
+  | ({ href: string } & ComponentProps<"a">)
+  | ({ href?: never } & ComponentProps<"button">);
+```
+
+That small type constraint prevents accessibility regressions such as rendering non-navigable `<a>` tags without `href` or nesting clickable `<button>` elements inside links.
+
+## References & Further Reading
+
+- [Using TypeScript — React Docs](https://react.dev/learn/typescript)
+- [TypeScript Handbook: Narrowing — TypeScript Docs](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [Utility Types Reference — TypeScript Docs](https://www.typescriptlang.org/docs/handbook/utility-types.html)
+- [The `satisfies` Operator — TypeScript Release Notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator)
+- [TypeScript Community Patterns — r/typescript](https://www.reddit.com/r/typescript/)
+- [React TypeScript Discussions — r/reactjs](https://www.reddit.com/r/reactjs/)

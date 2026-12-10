@@ -1,0 +1,83 @@
+---
+title: "Designing a Lightweight Browser Monitoring SDK"
+date: "2026-06-18"
+updated: "2026-12-10"
+excerpt: "Architectural lessons from building TraceForge: a 9 KB zero-dependency monitoring core, privacy-first redaction, and React/Next.js error capture."
+tags: ["TypeScript", "Observability", "Next.js"]
+---
+
+Production monitoring tools often ship tens of kilobytes of third-party JavaScript before a single user interaction occurs. When architecting [TraceForge](/#projects), the core design constraint was strict: capture actionable runtime errors, failing API calls, and Core Web Vitals inside a tiny, privacy-safe footprint that teams can drop into any app without hurting performance.
+
+## Why Zero Dependencies and Bundle Budget Matter
+
+Every external dependency inside an observability SDK multiplies bundle risk for every host application. Keeping the core at zero runtime dependencies gives three immediate benefits:
+
+1. **Predictable footprint:** The core ships at roughly 9 KB minified + Brotli, smaller than a single uncompressed UI screenshot.
+2. **No version conflicts:** Host apps running React 18, React 19, or vanilla JavaScript never hit duplicate dependency trees.
+3. **Self-contained safety:** Telemetry capture can never break the application if a third-party helper throws or mutates globals unexpectedly.
+
+Every hook inside the SDK is wrapped defensively so an internal failure silently degrades instead of causing recursive error loops.
+
+## 1. Designing the Event Capture Pipeline
+
+A practical browser monitoring core needs four signal collectors behind one small normalized event schema (typed cleanly using patterns from [TypeScript Tips for React Developers](/blog/typescript-tips)):
+
+```ts
+export type TraceSeverity = "fatal" | "error" | "warning";
+
+export interface TraceEvent {
+  type: "error" | "rejection" | "network" | "vital";
+  severity: TraceSeverity;
+  message: string;
+  stack?: string;
+  url: string;
+  timestamp: number;
+  metadata?: Record<string, string | number>;
+}
+```
+
+### Runtime & Promise Failures
+Attach listeners to both `window.addEventListener("error", ...)` and `window.addEventListener("unhandledrejection", ...)`. Normalizing `Error` instances, string rejections, and unknown thrown values through one safe serializer ensures unreadable `[object Object]` reports never reach the dashboard.
+
+### Network Failures Without Swallowing Responses
+Wrapping `window.fetch` requires extra care: record the method, sanitized path, HTTP status, and duration, then return the original `Response` untouched. Never read or clone response bodies by default—besides breaking streaming responses, inspecting payloads introduces unnecessary memory pressure and privacy risks.
+
+### Real-User Core Web Vitals
+Using native [`PerformanceObserver`](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver) entries (`largest-contentful-paint`, `layout-shift`, and `event` for INP) lets the same SDK surface slow routes alongside crashes so teams can prioritize fixes by user impact, complementing the build-time optimizations covered in [Optimizing Core Web Vitals in Next.js](/blog/optimizing-core-web-vitals-nextjs).
+
+## 2. Privacy-First Data Hygiene by Default
+
+Error tracking should tell engineers *what* broke without ever leaking *who* typed what into a form. Privacy has to be the default configuration, not an opt-in checkbox:
+
+- **Strip sensitive URL parameters:** Redact tokens, emails, and query strings such as `?token=`, `?code=`, or `?session=` before storing `url`.
+- **Never read form values, cookies, or auth headers:** Capturing raw DOM inputs or `Authorization` headers turns error logs into compliance liabilities.
+- **Deterministic issue grouping:** Normalize dynamic IDs, UUIDs, and line-specific hash noise before hashing stack frames so 500 occurrences of the same bug collapse into a single actionable issue.
+
+## 3. Reliable Transport with `sendBeacon` and Batching
+
+Sending an HTTP request on every individual error or web vital metric creates unnecessary network chatter. Instead, buffer events into a small in-memory queue and flush them under two conditions:
+
+1. When the batch reaches a small count or short timer threshold.
+2. Immediately when the page enters `visibilitychange` (`hidden`) or `pagehide`.
+
+Using [`navigator.sendBeacon()`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon) (with a `fetch(..., { keepalive: true })` fallback) ensures final error and LCP/CLS payloads still reach the collector when a user closes a tab or navigates away—without ever blocking page transitions.
+
+## 4. Bridging React and Next.js Blind Spots
+
+Global browser listeners miss two critical categories of production failures in modern React and Next.js applications:
+
+- **React Render Errors:** Caught by React Error Boundaries using [`componentDidCatch`](https://react.dev/reference/react/Component#componentdidcatch) and `getDerivedStateFromError`, which provide the component stack showing which UI subtree crashed.
+- **Server Component & Route Handler Crashes:** Errors thrown during RSC rendering, Server Actions, or API routes never reach `window.onerror`. Providing a lightweight Next.js server integration via [`instrumentation.ts` (`onRequestError`)](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation) captures server exceptions alongside client telemetry under one issue stream.
+
+## 5. Multi-Format Package Distribution
+
+To support both modern bundlers and plain script tags, compile the TypeScript source into ESM, CommonJS, and CDN-ready builds with full `.d.ts` declarations and clean `exports` fields in `package.json`. Tree-shaking stays intact for Next.js App Router consumers while legacy setups work out of the box.
+
+## References & Further Reading
+
+- [Navigator.sendBeacon() — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon)
+- [PerformanceObserver — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver)
+- [React Error Boundaries (`componentDidCatch`) — React Docs](https://react.dev/reference/react/Component#componentdidcatch)
+- [Instrumentation & `onRequestError` — Next.js Docs](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation)
+- [Core Web Vitals — web.dev](https://web.dev/articles/vitals)
+- [React Engineering Discussions — r/reactjs](https://www.reddit.com/r/reactjs/)

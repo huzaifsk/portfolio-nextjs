@@ -1,66 +1,104 @@
 ---
 title: "Building Design Systems that Scale"
 date: "2024-10-15"
-excerpt: "Lessons learned from architecting a design system used by 12+ product teams and 500K+ daily users."
+updated: "2026-12-10"
+excerpt: "Lessons learned from architecting accessible React component libraries with Radix UI primitives, Tailwind CSS, and CSS-variable design tokens."
 tags: ["Design Systems", "React", "TypeScript"]
 ---
 
-# Building Design Systems that Scale
+Design systems are more than a shared folder of styled buttons—they are the contract that keeps multiple product surfaces consistent without slowing teams down. While building [Dextor Components](/#projects) (a 52-component open-source React library) and unifying shared UI across multi-portal enterprise workflows, a few architectural choices proved far more important than visual polish alone.
 
-Design systems are more than just a collection of components—they're the foundation that enables teams to move fast while maintaining consistency. Over the past two years, I've learned valuable lessons building and maintaining a design system at scale.
+## 1. Start with Principles, Not Component Count
 
-## Start with Principles, Not Components
+Before building individual widgets, define non-negotiable defaults that every primitive must uphold:
 
-Before writing a single line of code, we established core design principles:
+- **Accessible by default:** Keyboard navigation, focus management, and semantic ARIA behavior cannot be optional follow-up tickets.
+- **Composable APIs:** Small building blocks beat monolithic components overloaded with configuration flags.
+- **Zero-friction styling:** Consumers should be able to adopt components cleanly, whether or not their host app uses identical Tailwind plugins.
+- **Predictable TypeScript ergonomics:** Every component should extend native HTML props cleanly (see [TypeScript Tips for React Developers](/blog/typescript-tips)) and offer helpful autocomplete.
 
-- **Consistency**: Every component should feel part of the same family
-- **Accessibility**: WCAG AA compliance is non-negotiable
-- **Performance**: Components should render in under 16ms
-- **Developer Experience**: Simple APIs that make the right thing easy
+## 2. Build for Composition Over Configuration
 
-## Build for Composition
+Monolithic components accumulate boolean props until nobody knows which combinations are valid (`isCompact`, `hasFooterDivider`, `hideHeaderClose`). Composable primitives stay flexible without bloating the API surface:
 
-The best components are composable. Instead of creating a massive `Modal` component with 20 props, we built primitives:
-
-\`\`\`tsx
+```tsx
 <Dialog.Root>
   <Dialog.Trigger>Open</Dialog.Trigger>
   <Dialog.Content>
     <Dialog.Header>
-      <Dialog.Title>Title</Dialog.Title>
+      <Dialog.Title>Confirm deployment</Dialog.Title>
+      <Dialog.Description>
+        Review changes before publishing to production.
+      </Dialog.Description>
     </Dialog.Header>
-    <Dialog.Body>Content here</Dialog.Body>
+    <Dialog.Footer>
+      <Dialog.Close>Cancel</Dialog.Close>
+    </Dialog.Footer>
   </Dialog.Content>
 </Dialog.Root>
-\`\`\`
+```
 
-This approach gives developers flexibility while maintaining consistency.
+Pairing composition with headless primitives like [Radix UI Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) gives you battle-tested behavior aligned with the [W3C WAI-ARIA Modal Dialog Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)—Escape key handling, focus trapping inside modals, portal rendering, and `aria-controls` wiring—so your team focuses on visual craft instead of re-inventing complex accessibility state machines.
 
-## Document Everything
+## 3. Token Architecture and Real Dark Mode
 
-Great documentation is the difference between a design system that's adopted and one that's ignored. We document:
+Hardcoding palette classes (`bg-white dark:bg-zinc-950`, `border-gray-200 dark:border-gray-800`) inside every component leads to drift as soon as a brand adjusts surface contrast. Semantic CSS-variable tokens (mapped cleanly with [Tailwind CSS Theme Variables](https://tailwindcss.com/docs/theme)) solve this cleanly:
 
-- When to use each component
-- Accessibility considerations
-- Real-world examples
-- Common patterns and anti-patterns
+```css
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+}
 
-## Measure Adoption
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+}
+```
 
-We track:
-- Component usage across products
-- Performance metrics
-- Accessibility scores
-- Developer satisfaction
+When components reference semantic tokens (`bg-background`, `text-foreground`, `border-border`), dark mode works automatically with zero duplicated classes. For published npm libraries, shipping a precompiled stylesheet alongside token variables also lets consumers start immediately without configuring Tailwind scan paths.
 
-This data guides our roadmap and helps us prioritize improvements.
+## 4. Predictable Variant APIs and Overrides
+
+Use `class-variance-authority` (CVA) combined with `tailwind-merge` inside a shared `cn()` helper so callers can safely override spacing or colors without CSS specificity fights:
+
+```tsx
+const badgeVariants = cva(
+  "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium",
+  {
+    variants: {
+      variant: {
+        neutral: "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200",
+        outline: "border border-border text-foreground",
+      },
+    },
+    defaultVariants: {
+      variant: "neutral",
+    },
+  }
+);
+```
+
+Whenever a consumer passes `className="px-3 bg-black text-white"`, `tailwind-merge` resolves conflicting utility classes deterministically instead of relying on stylesheet order. Keep component motion equally restrained using the patterns in [The Art of Micro-interactions](/blog/micro-interactions).
+
+## 5. Documentation Is Part of the Product
+
+A design system only scales if engineers actually trust and reach for it. Live documentation with interactive playgrounds, copy-paste composition recipes, and clear props tables removes the temptation to build one-off workarounds. Document **when not to use** a component—for instance, using a native link instead of a button for navigation—just as clearly as its props.
 
 ## Key Takeaways
 
-1. Start small and iterate based on real needs
-2. Invest heavily in documentation
-3. Make accessibility the default
-4. Build for composition over configuration
-5. Measure everything
+1. Build on accessible headless primitives for overlays, menus, and disclosures.
+2. Favor composable subcomponents over bloated prop lists.
+3. Drive light/dark theming through semantic CSS variables, not ad-hoc overrides.
+4. Keep variant merging predictable with CVA and `tailwind-merge`.
+5. Treat interactive docs and keyboard testing as core deliverables, not afterthoughts.
 
-Building a design system is a marathon, not a sprint. Start with the basics, gather feedback, and evolve based on real team needs.
+## References & Further Reading
+
+- [Radix UI Dialog Primitives — Radix UI Docs](https://www.radix-ui.com/primitives/docs/components/dialog)
+- [Dialog (Modal) Pattern — W3C WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- [Theme Variables & Design Tokens — Tailwind CSS Docs](https://tailwindcss.com/docs/theme)
+- [Using TypeScript with React — React Docs](https://react.dev/learn/typescript)
+- [React Component Architecture Discussions — r/reactjs](https://www.reddit.com/r/reactjs/)

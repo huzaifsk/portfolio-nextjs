@@ -1,4 +1,5 @@
 import { Contact } from "@/components/Contact";
+import { BlogList } from "@/components/BlogList";
 import { Education } from "@/components/Education";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { Overview } from "@/components/Overview";
@@ -9,8 +10,11 @@ import { education } from "@/data/education";
 import { personalData } from "@/data/personal";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { getAllPosts } from "@/lib/mdx";
 
 export default function Home() {
+  const allPosts = getAllPosts();
+  const recentPosts = allPosts.slice(0, 3);
   const personId = `${siteConfig.url}/#person`;
   const websiteId = `${siteConfig.url}/#website`;
   const profilePageId = `${siteConfig.url}/#profilepage`;
@@ -127,6 +131,7 @@ export default function Home() {
       <ExperienceTimeline />
       <Education />
       <ProjectsGrid />
+      <BlogList posts={recentPosts} totalCount={allPosts.length} />
       <Contact />
     </>
   );

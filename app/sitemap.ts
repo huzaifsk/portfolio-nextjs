@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { getAllPosts } from "@/lib/mdx";
 
 /**
  * Bump this by hand when the page's content meaningfully changes (a new role,
@@ -16,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((project) => project.image)
     .map((project) => `${siteConfig.url}${project.image}`);
 
+  const posts = getAllPosts();
+  const latestPostDate =
+    posts.length > 0
+      ? new Date(posts[0].updated ?? posts[0].date)
+      : LAST_CONTENT_UPDATE;
+
   return [
     {
       url: siteConfig.url,
@@ -24,5 +31,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${siteConfig.url}${siteConfig.ogImage}`, ...projectImages],
     },
+    {
+      url: `${siteConfig.url}/blog`,
+      lastModified: latestPostDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...posts.map((post) => ({
+      url: `${siteConfig.url}/blog/${post.slug}`,
+      lastModified: new Date(post.updated ?? post.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      ...(post.ogImage ? { images: [`${siteConfig.url}${post.ogImage}`] } : {}),
+    })),
   ];
 }
