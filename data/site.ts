@@ -9,6 +9,7 @@ export const siteConfig = {
   url: "https://huzaif-shaikh-portfolio.vercel.app",
   ogImage: "/og-image.png",
   googleSiteVerification: "b6Ovg7iKULZySd4EReRLdp--ONIqfyxQt6evbiHZ_MU",
+  claveSiteVerification: "2dadl0k4vaqmdqh9amkt",
   keywords: [
     "Huzaif Shaikh",
     "frontend software engineer",
@@ -66,14 +67,16 @@ export const defaultMetadata: Metadata = {
   category: "technology",
   verification: {
     google: siteConfig.googleSiteVerification,
+    other: {
+      "clave-site-verification": siteConfig.claveSiteVerification,
+    },
   },
   manifest: "/site.webmanifest",
   /*
-    No manual `icons` or image arrays here. app/icon.tsx, app/apple-icon.png,
-    and app/opengraph-image.tsx are Next.js file-convention routes that inject
-    the <link rel="icon">, <link rel="apple-touch-icon">, and og:image /
-    twitter:image meta tags automatically (declaring `icons` manually would
-    suppress app/icon.tsx). Static /favicon.ico, /favicon-32x32.png, and
+    No manual `icons` here. app/icon.tsx and app/apple-icon.png are Next.js
+    file-convention routes that inject <link rel="icon"> and
+    <link rel="apple-touch-icon"> automatically (declaring `icons` manually
+    would suppress app/icon.tsx). Static /favicon.ico, /favicon-32x32.png, and
     /apple-touch-icon.png also live in public/ for direct crawler requests.
   */
   robots: {
