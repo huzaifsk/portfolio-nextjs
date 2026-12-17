@@ -6,6 +6,7 @@ import { Overview } from "@/components/Overview";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Skills } from "@/components/skills";
 import { Hero } from "@/components/hero";
+import { SectionDivider } from "@/components/ui/section-divider";
 import { education } from "@/data/education";
 import { personalData } from "@/data/personal";
 import { projects } from "@/data/projects";
@@ -55,8 +56,12 @@ export default function Home() {
           "TypeScript",
           "JavaScript",
           "Redux Toolkit",
+          "TanStack Query",
           "Tailwind CSS",
+          "Radix UI",
           "Node.js",
+          "Express.js",
+          "MongoDB",
           "Web Performance",
           "Core Web Vitals",
           "Web Accessibility (WCAG 2.1 AA)",
@@ -89,7 +94,7 @@ export default function Home() {
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
         about: { "@id": personId },
-        dateModified: "2026-12-10",
+        dateModified: "2026-12-17",
       },
       {
         "@type": "ItemList",
@@ -125,13 +130,21 @@ export default function Home() {
           __html: JSON.stringify(jsonLd),
         }}
       />
+      <SectionDivider />
       <Hero />
+      <SectionDivider />
       <Overview />
+      <SectionDivider />
       <Skills />
+      <SectionDivider />
       <ExperienceTimeline />
+      <SectionDivider />
       <Education />
+      <SectionDivider />
       <ProjectsGrid />
+      <SectionDivider />
       <BlogList posts={recentPosts} totalCount={allPosts.length} />
+      <SectionDivider />
       <Contact />
     </>
   );

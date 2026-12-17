@@ -9,6 +9,7 @@ import {
   getRelatedPosts,
 } from "@/lib/mdx";
 import { renderMdxContent } from "@/lib/mdx-render";
+import { SectionDivider } from "@/components/ui/section-divider";
 import { personalData } from "@/data/personal";
 import { siteConfig } from "@/data/site";
 
@@ -163,11 +164,13 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="pt-8 sm:pt-12 pb-12">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <SectionDivider />
+
+      <article className="editorial-screen-rule">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-3.5 sm:px-8">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)] sm:text-sm"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             All posts
@@ -175,24 +178,24 @@ export default async function BlogPostPage({
 
           <a
             href="/feed.xml"
-            className="text-xs text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+            className="border border-[var(--grid-border-color)] px-2.5 py-1 text-xs text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface)] hover:text-[var(--grid-text-primary)]"
           >
             RSS feed
           </a>
         </div>
 
-        <header className="mb-8 space-y-4 border-b border-gray-200 pb-8 dark:border-gray-800">
-          <h1 className="text-3xl font-semibold tracking-tight text-black dark:text-white sm:text-4xl">
+        <header className="space-y-4 border-b border-[var(--grid-border-color)] px-5 py-8 sm:px-8 sm:py-10">
+          <h1 className="text-3xl font-semibold tracking-tight text-[var(--grid-text-primary)] sm:text-4xl">
             {post.title}
           </h1>
 
           {post.excerpt && (
-            <p className="max-w-[65ch] text-base leading-relaxed text-gray-600 dark:text-gray-400">
+            <p className="max-w-[65ch] text-base leading-relaxed text-[var(--grid-text-secondary)]">
               {post.excerpt}
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs text-gray-500 dark:text-gray-400 sm:text-sm">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs text-[var(--grid-text-secondary)] sm:text-sm">
             <time dateTime={post.date} className="tabular-nums">
               {formatPostDate(post.date, "long")}
             </time>
@@ -216,7 +219,7 @@ export default async function BlogPostPage({
               {post.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                  className="border border-[var(--grid-border-color)] px-2 py-0.5 text-xs font-medium text-[var(--grid-text-secondary)]"
                 >
                   {tag}
                 </li>
@@ -228,9 +231,9 @@ export default async function BlogPostPage({
         {post.headings.length > 1 && (
           <nav
             aria-label="Table of contents"
-            className="mb-10 rounded-lg border border-gray-200 bg-gray-50/60 p-4 dark:border-gray-800 dark:bg-zinc-950"
+            className="border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-5 sm:px-8"
           >
-            <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--grid-text-secondary)]">
               On this page
             </p>
             <ol className="space-y-1.5 text-sm">
@@ -238,7 +241,7 @@ export default async function BlogPostPage({
                 <li key={heading.id}>
                   <a
                     href={`#${heading.id}`}
-                    className="text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+                    className="text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)]"
                   >
                     {heading.text}
                   </a>
@@ -248,31 +251,31 @@ export default async function BlogPostPage({
           </nav>
         )}
 
-        <div className="prose prose-zinc dark:prose-invert max-w-none prose-headings:scroll-mt-8 prose-headings:font-semibold prose-headings:tracking-tight prose-a:underline-offset-4 prose-img:rounded-lg">
+        <div className="prose prose-zinc dark:prose-invert max-w-none px-5 py-8 sm:px-8 sm:py-10 prose-headings:scroll-mt-14 prose-headings:font-semibold prose-headings:tracking-tight prose-a:underline-offset-4 prose-img:rounded-none">
           {renderedContent}
         </div>
 
         {/* Author & portfolio CTA */}
-        <aside className="mt-14 rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <aside className="border-t border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-6 sm:px-8">
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-black dark:text-white">
+            <p className="text-sm font-semibold text-[var(--grid-text-primary)]">
               Written by {personalData.name}
             </p>
-            <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            <p className="text-sm leading-relaxed text-[var(--grid-text-secondary)]">
               {personalData.role} in {personalData.location} building scalable
               React, Next.js, and TypeScript products with a focus on performance
               and accessibility.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium">
+            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-medium">
               <Link
                 href="/#projects"
-                className="text-black underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-black dark:text-white dark:decoration-gray-700 dark:hover:decoration-white"
+                className="border border-[var(--grid-border-color)] bg-[var(--grid-surface)] px-3 py-1.5 text-[var(--grid-text-primary)] transition-colors hover:bg-[var(--grid-surface-elevated)]"
               >
                 Explore selected work
               </Link>
               <Link
                 href="/#contact"
-                className="text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+                className="border border-[var(--grid-border-color)] px-3 py-1.5 text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface)] hover:text-[var(--grid-text-primary)]"
               >
                 Get in touch
               </Link>
@@ -282,71 +285,71 @@ export default async function BlogPostPage({
 
         {/* Related articles */}
         {relatedPosts.length > 0 && (
-          <section
-            aria-label="Related articles"
-            className="mt-12 space-y-4 border-t border-gray-200 pt-8 dark:border-gray-800"
-          >
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-              Related reading
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {relatedPosts.map((related) => (
-                <Link
-                  key={related.slug}
-                  href={`/blog/${related.slug}`}
-                  className="group rounded-lg border border-gray-200 p-4 transition-colors hover:border-gray-300 dark:border-gray-800 dark:hover:border-gray-700"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-black transition-colors group-hover:text-gray-600 dark:text-white dark:group-hover:text-gray-300">
-                      {related.title}
-                    </h3>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-3.5 shrink-0 text-gray-400 transition-transform group-hover:translate-x-px group-hover:-translate-y-px"
-                    />
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
-                    {related.excerpt}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </section>
+          <>
+            <SectionDivider />
+            <section aria-label="Related articles">
+              <h2 className="border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[var(--grid-text-secondary)] sm:px-8">
+                Related reading
+              </h2>
+              <div className="grid grid-cols-1 gap-px bg-[var(--grid-border-color)] sm:grid-cols-2">
+                {relatedPosts.map((related) => (
+                  <Link
+                    key={related.slug}
+                    href={`/blog/${related.slug}`}
+                    className="group bg-[var(--grid-surface)] px-5 py-5 transition-colors hover:bg-[var(--grid-surface-elevated)] sm:px-8"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-sm font-semibold text-[var(--grid-text-primary)]">
+                        {related.title}
+                      </h3>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-3.5 shrink-0 text-[var(--grid-text-secondary)] transition-transform group-hover:translate-x-px group-hover:-translate-y-px"
+                      />
+                    </div>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--grid-text-secondary)]">
+                      {related.excerpt}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </>
         )}
 
         {(newerPost || olderPost) && (
           <nav
             aria-label="More blog posts"
-            className="mt-12 grid gap-4 border-t border-gray-200 pt-8 dark:border-gray-800 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-px border-t border-[var(--grid-border-color)] bg-[var(--grid-border-color)] sm:grid-cols-2"
           >
-            <div>
+            <div className="bg-[var(--grid-surface)] px-5 py-5 sm:px-8">
               {newerPost && (
                 <Link
                   href={`/blog/${newerPost.slug}`}
                   className="group block space-y-1"
                 >
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                  <span className="inline-flex items-center gap-1 text-xs text-[var(--grid-text-secondary)]">
                     <ArrowLeft aria-hidden="true" className="size-3" />
                     Newer post
                   </span>
-                  <p className="text-sm font-medium text-black transition-colors group-hover:text-gray-600 dark:text-white dark:group-hover:text-gray-300">
+                  <p className="text-sm font-medium text-[var(--grid-text-primary)] transition-colors group-hover:text-[var(--grid-text-secondary)]">
                     {newerPost.title}
                   </p>
                 </Link>
               )}
             </div>
 
-            <div className="sm:text-right">
+            <div className="bg-[var(--grid-surface)] px-5 py-5 sm:px-8 sm:text-right">
               {olderPost && (
                 <Link
                   href={`/blog/${olderPost.slug}`}
                   className="group inline-block space-y-1"
                 >
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                  <span className="inline-flex items-center gap-1 text-xs text-[var(--grid-text-secondary)]">
                     Older post
                     <ArrowRight aria-hidden="true" className="size-3" />
                   </span>
-                  <p className="text-sm font-medium text-black transition-colors group-hover:text-gray-600 dark:text-white dark:group-hover:text-gray-300">
+                  <p className="text-sm font-medium text-[var(--grid-text-primary)] transition-colors group-hover:text-[var(--grid-text-secondary)]">
                     {olderPost.title}
                   </p>
                 </Link>
@@ -355,16 +358,16 @@ export default async function BlogPostPage({
           </nav>
         )}
 
-        <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-gray-200 pt-6 text-sm dark:border-gray-800">
+        <div className="flex flex-wrap items-center gap-6 border-t border-[var(--grid-border-color)] px-5 py-4 text-sm sm:px-8">
           <Link
             href="/blog"
-            className="text-gray-600 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-black hover:decoration-black dark:text-gray-400 dark:decoration-gray-700 dark:hover:text-white dark:hover:decoration-white"
+            className="text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)]"
           >
             View all posts
           </Link>
           <Link
             href="/"
-            className="text-gray-600 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-black hover:decoration-black dark:text-gray-400 dark:decoration-gray-700 dark:hover:text-white dark:hover:decoration-white"
+            className="text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)]"
           >
             Back to portfolio
           </Link>

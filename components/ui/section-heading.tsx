@@ -1,25 +1,22 @@
 import type { ReactNode } from "react";
 
 /**
- * Shared section heading: title plus a hairline that fills the remaining width.
- *
- * Section titles previously rendered at 16px, the same size as body subtext, so
- * a section opening read no louder than the paragraph inside it. The rule gives
- * each section a clear top edge and delineates it from the one above.
- *
- * The fade matches the timeline spine in the experience and education sections,
- * so the page uses one hairline language throughout.
+ * Editorial section header bar bounded by a single 1px bottom rule so every
+ * section opens with a crisp structural divider matching the grid rails.
  */
-export function SectionHeading({ children }: { children: ReactNode }) {
+export function SectionHeading({
+  children,
+  action,
+}: {
+  children: ReactNode;
+  action?: ReactNode;
+}) {
   return (
-    <div className="flex items-center gap-4">
-      <h2 className="shrink-0 text-xl font-semibold tracking-tight text-black dark:text-white">
+    <div className="flex items-center justify-between gap-4 border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-3.5 sm:px-8">
+      <h2 className="text-base font-semibold tracking-tight text-[var(--grid-text-primary)]">
         {children}
       </h2>
-      <span
-        aria-hidden="true"
-        className="h-px flex-1 bg-linear-to-r from-gray-200 via-gray-200/70 to-transparent dark:from-gray-800 dark:via-gray-800/70"
-      />
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }

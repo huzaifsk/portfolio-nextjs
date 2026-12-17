@@ -22,7 +22,7 @@ export default function RootLayout({
         actually needs first.
       */}
       <body
-        className={`${GeistSans.variable} antialiased bg-white dark:bg-black text-black dark:text-white`}
+        className={`${GeistSans.variable} antialiased bg-[var(--grid-surface)] text-[var(--grid-text-primary)]`}
         suppressHydrationWarning
       >
         <ThemeProvider

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 import { personalData } from "@/data/personal";
 import { buttonVariants } from "@/components/ui/button";
 import { SocialIcon, WhatsAppIcon } from "@/components/social-icons";
@@ -10,17 +11,18 @@ import { cn } from "@/lib/utils";
 
 export function Contact() {
   return (
-    <section id="contact" className="py-12 sm:py-14 lg:py-16">
-      <Reveal className="space-y-6 sm:space-y-8 lg:space-y-10">
-        <SectionHeading>Get in Touch</SectionHeading>
+    <section id="contact" className="editorial-screen-rule">
+      <SectionHeading>Get in Touch</SectionHeading>
 
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <p className="max-w-xl text-normal text-zinc-600 dark:text-zinc-400">
+      <div className="grid grid-cols-1 gap-px bg-[var(--grid-border-color)] md:grid-cols-[1fr_260px]">
+        <div className="bg-[var(--grid-surface)] px-5 py-8 sm:px-8">
+          <Reveal className="space-y-6">
+            <p className="max-w-xl text-normal text-[var(--grid-text-secondary)]">
               Available for frontend engineering roles, product-focused freelance work,
               and teams that care about performance, accessibility, and polished user
               experience.
             </p>
+
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={personalData.social.whatsapp}
@@ -29,7 +31,7 @@ export function Contact() {
                 aria-label={`Start a WhatsApp conversation with ${personalData.name}`}
                 className={cn(
                   buttonVariants({}),
-                  "bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-200 text-white dark:text-black inline-flex items-center gap-2 text-sm"
+                  "inline-flex items-center gap-2 text-sm"
                 )}
               >
                 <WhatsAppIcon aria-hidden="true" className="h-4 w-4" />
@@ -38,29 +40,31 @@ export function Contact() {
 
               <CalBookingModal />
             </div>
+          </Reveal>
+        </div>
+
+        <div className="flex flex-col divide-y divide-[var(--grid-border-color)] bg-[var(--grid-surface)]">
+          <div className="flex items-center gap-2 px-5 py-5 text-sm text-[var(--grid-text-secondary)] sm:px-6">
+            <MapPin aria-hidden="true" className="size-4 shrink-0" />
+            <span>{personalData.location}</span>
           </div>
 
-          <div className="flex flex-wrap gap-4 sm:gap-6">
-            {socialLinks.map((social, index) => (
-              <Reveal key={social.label} delay={index * 0.08}>
-                <Link
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${personalData.name} on ${social.label}`}
-                  className="flex items-center text-normal text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                >
-                  <SocialIcon kind={social.kind} className="h-5 w-5" />
-                </Link>
-              </Reveal>
+          <div className="grid flex-1 grid-cols-3 gap-px bg-[var(--grid-border-color)]">
+            {socialLinks.map((social) => (
+              <Link
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${personalData.name} on ${social.label}`}
+                className="flex items-center justify-center bg-[var(--grid-surface)] py-5 text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)]"
+              >
+                <SocialIcon kind={social.kind} className="h-5 w-5" />
+              </Link>
             ))}
           </div>
-
-          <p className="text-normal text-zinc-500 dark:text-zinc-500">
-          📍 {personalData.location}
-          </p>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

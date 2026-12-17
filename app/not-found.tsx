@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { SectionDivider } from "@/components/ui/section-divider";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -14,26 +17,30 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="py-16 sm:py-24">
-      <div className="space-y-6">
-        <p className="text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">
+    <>
+      <SectionDivider />
+      <section className="editorial-screen-rule">
+      <div className="border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-3.5 sm:px-8">
+        <p className="text-xs font-medium uppercase tracking-widest text-[var(--grid-text-secondary)]">
           404 Error
         </p>
+      </div>
 
-        <h1 className="text-heading text-black dark:text-white">
+      <div className="space-y-6 px-5 py-12 sm:px-8 sm:py-16">
+        <h1 className="text-heading text-[var(--grid-text-primary)]">
           Page not found
         </h1>
 
-        <p className="max-w-lg text-normal text-gray-600 dark:text-gray-400 leading-relaxed">
+        <p className="max-w-lg text-normal leading-relaxed text-[var(--grid-text-secondary)]">
           The URL you requested does not exist or may have moved. Head back to
           the portfolio to view selected work, experience, and contact
           information.
         </p>
 
-        <div className="flex flex-wrap items-center gap-6 pt-2">
+        <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-md bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+            className={cn(buttonVariants({}), "inline-flex items-center gap-2 text-sm")}
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Back to portfolio
@@ -41,19 +48,20 @@ export default function NotFound() {
 
           <Link
             href="/#projects"
-            className="text-sm font-medium text-gray-600 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-black hover:decoration-black dark:text-gray-400 dark:decoration-gray-700 dark:hover:text-white dark:hover:decoration-white"
+            className={cn(buttonVariants({ variant: "outline" }), "text-sm")}
           >
             View selected work
           </Link>
 
           <Link
-            href="/#contact"
-            className="text-sm font-medium text-gray-600 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-black hover:decoration-black dark:text-gray-400 dark:decoration-gray-700 dark:hover:text-white dark:hover:decoration-white"
+            href="/blog"
+            className={cn(buttonVariants({ variant: "outline" }), "text-sm")}
           >
-            Get in touch
+            Read blog
           </Link>
         </div>
       </div>
     </section>
+    </>
   );
 }

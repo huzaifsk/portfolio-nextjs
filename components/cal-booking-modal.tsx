@@ -39,7 +39,7 @@ export function CalBookingModal() {
           type="button"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "inline-flex items-center gap-2 text-sm border-zinc-200 bg-transparent text-black hover:bg-zinc-100 dark:border-zinc-800 dark:text-white dark:hover:bg-zinc-900"
+            "inline-flex items-center gap-2 text-sm"
           )}
         >
           <Calendar aria-hidden="true" className="h-4 w-4" />
@@ -47,13 +47,13 @@ export function CalBookingModal() {
         </button>
       </DialogTrigger>
 
-      <DialogContent className="w-[calc(100%-1.5rem)] max-w-4xl sm:max-w-4xl gap-0 overflow-hidden border-zinc-200 bg-white p-0 dark:border-zinc-800 dark:bg-zinc-950">
-        <DialogHeader className="flex flex-row items-center justify-between gap-4 border-b border-zinc-200 px-5 py-4 pr-12 text-left dark:border-zinc-800">
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-4xl sm:max-w-4xl gap-0 overflow-hidden border-[var(--grid-border-color)] bg-[var(--grid-surface)] p-0">
+        <DialogHeader className="flex flex-row items-center justify-between gap-4 border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-4 pr-12 text-left">
           <div className="space-y-0.5">
-            <DialogTitle className="text-base font-semibold text-black dark:text-white">
+            <DialogTitle className="text-base font-semibold text-[var(--grid-text-primary)]">
               Schedule a call
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
+            <DialogDescription className="text-xs text-[var(--grid-text-secondary)]">
               Pick a time that works for you on Cal.com.
             </DialogDescription>
           </div>
@@ -62,18 +62,18 @@ export function CalBookingModal() {
             href={personalData.social.cal}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-white"
+            className="inline-flex shrink-0 items-center gap-1 border border-[var(--grid-border-color)] px-2.5 py-1 text-xs font-medium text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface)] hover:text-[var(--grid-text-primary)]"
           >
             Open in Cal.com
             <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
           </a>
         </DialogHeader>
 
-        <div className="relative h-[75vh] max-h-[680px] min-h-[480px] w-full bg-white dark:bg-black">
+        <div className="relative h-[75vh] max-h-[680px] min-h-[480px] w-full bg-[var(--grid-surface)]">
           {!loaded && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900 dark:border-zinc-700 dark:border-t-zinc-100" />
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="h-6 w-6 animate-spin border-2 border-[var(--grid-border-color)] border-t-[var(--grid-text-primary)]" />
+              <p className="text-xs text-[var(--grid-text-secondary)]">
                 Loading booking calendar...
               </p>
             </div>

@@ -4,14 +4,14 @@ import { SectionHeading } from "@/components/ui/section-heading";
 
 export function Overview() {
   return (
-    <section id="about" className="py-12 sm:py-14 lg:py-16">
-      <Reveal className="space-y-6 sm:space-y-8 lg:space-y-10">
-        <SectionHeading>About</SectionHeading>
+    <section id="about" className="editorial-screen-rule">
+      <SectionHeading>About</SectionHeading>
 
-        <div className="space-y-6">
+      <Reveal className="px-5 py-6 sm:px-8 sm:py-8">
+        <div className="max-w-[65ch] space-y-5">
           {personalData.bio.map((paragraph, index) => (
-            <Reveal key={paragraph} delay={index * 0.08}>
-              <p className="text-normal text-gray-600 dark:text-gray-400 leading-relaxed">
+            <Reveal key={paragraph} delay={index * 0.06}>
+              <p className="text-normal leading-relaxed text-[var(--grid-text-secondary)]">
                 {paragraph}
               </p>
             </Reveal>

@@ -8,69 +8,63 @@ import { socialLinks } from "@/data/site";
  * No entrance animation here on purpose. This is the first content on the
  * page and the LCP element (the heading) - wrapping it in a motion Reveal
  * meant it server-rendered at opacity:0 and stayed invisible until client JS
- * downloaded, hydrated, and ran the fade-in. A "reveal" also has nothing to
- * create hierarchy against on first paint, since it's the only thing on
- * screen. Render it plainly instead, visible immediately, no JS dependency.
+ * downloaded, hydrated, and ran the fade-in. Render it plainly instead,
+ * visible immediately, no JS dependency.
  */
 export function Hero() {
   return (
-    <section id="home" className="pt-12 sm:pt-16 pb-10 sm:pb-12">
-      <div className="space-y-6 sm:space-y-8">
-        {/* Greeting & Name */}
-        <div className="space-y-6">
-          <h1 className="text-heading text-black dark:text-white">
+    <section id="home" className="editorial-screen-rule">
+      {/* Identity Block */}
+      <div className="border-b border-[var(--grid-border-color)] px-5 py-10 sm:px-8 sm:py-14">
+        <div className="space-y-4 sm:space-y-5">
+          <h1 className="text-heading text-[var(--grid-text-primary)]">
             {personalData.tagline}
           </h1>
 
-          <p className="text-subheading text-gray-600 dark:text-gray-400 max-w-4xl">
+          <p className="text-subheading max-w-3xl text-[var(--grid-text-secondary)]">
             {personalData.valueStatement}
           </p>
         </div>
+      </div>
 
-        {/* Contact & Location Info */}
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm sm:text-normal text-gray-600 dark:text-gray-400">
+      {/* Contact, Location & Social Grid Row */}
+      <div className="grid grid-cols-1 gap-px bg-[var(--grid-border-color)] text-xs sm:grid-cols-2 sm:text-sm lg:grid-cols-4">
+        <a
+          href={`mailto:${personalData.email}`}
+          aria-label={`Email ${personalData.name} at ${personalData.email}`}
+          className="flex min-w-0 items-center gap-2 bg-[var(--grid-surface)] px-5 py-3.5 text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)] sm:px-6"
+        >
+          <Mail aria-hidden="true" className="size-3.5 shrink-0" />
+          <span className="truncate">{personalData.email}</span>
+        </a>
+
+        {personalData.phone && (
           <a
-            href={`mailto:${personalData.email}`}
-            aria-label={`Email ${personalData.name} at ${personalData.email}`}
-            className="flex items-center gap-2 transition-colors hover:text-black dark:hover:text-white"
+            href={`tel:${personalData.phone}`}
+            aria-label={`Call ${personalData.name} at ${personalData.phone}`}
+            className="flex min-w-0 items-center gap-2 bg-[var(--grid-surface)] px-5 py-3.5 text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)] sm:px-6"
           >
-            <Mail aria-hidden="true" className="h-3 w-3 sm:h-4 sm:w-4" />
-            <span className="hidden sm:inline">{personalData.email}</span>
-            <span className="sm:hidden">Email</span>
+            <Phone aria-hidden="true" className="size-3.5 shrink-0" />
+            <span className="tabular-nums">{personalData.phone}</span>
           </a>
-          <span aria-hidden="true" className="text-gray-300 dark:text-gray-700">•</span>
-          {personalData.phone && (
-            <>
-              <a
-                href={`tel:${personalData.phone}`}
-                aria-label={`Call ${personalData.name} at ${personalData.phone}`}
-                className="flex items-center gap-2 transition-colors hover:text-black dark:hover:text-white"
-              >
-                <Phone aria-hidden="true" className="h-3 w-3 sm:h-4 sm:w-4" />
-                <span className="hidden sm:inline">{personalData.phone}</span>
-                <span className="sm:hidden">Call</span>
-              </a>
-              <span aria-hidden="true" className="text-gray-300 dark:text-gray-700">•</span>
-            </>
-          )}
-          <div className="flex items-center gap-2">
-            <MapPin aria-hidden="true" className="h-3 w-3 sm:h-4 sm:w-4" />
-            {personalData.location}
-          </div>
+        )}
+
+        <div className="flex min-w-0 items-center gap-2 bg-[var(--grid-surface)] px-5 py-3.5 text-[var(--grid-text-secondary)] sm:px-6">
+          <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
+          <span>{personalData.location}</span>
         </div>
 
-        {/* Social Links */}
-        <div className="flex gap-3 sm:gap-4">
+        <div className="flex items-center justify-start gap-4 bg-[var(--grid-surface)] px-5 py-3.5 sm:px-6">
           {socialLinks.map((social) => (
             <Link
               key={social.label}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-400 transition-colors hover:text-black dark:hover:text-white"
+              className="text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)]"
               aria-label={`${personalData.name} on ${social.label}`}
             >
-              <SocialIcon aria-hidden="true" kind={social.kind} className="h-4 w-4 sm:h-5 sm:w-5" />
+              <SocialIcon aria-hidden="true" kind={social.kind} className="size-4" />
             </Link>
           ))}
         </div>

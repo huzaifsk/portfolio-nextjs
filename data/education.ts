@@ -15,7 +15,7 @@ export const education: Education[] = [
     institution: "Manipal University",
     degree: "MBA",
     field: "Information Technology",
-    period: "Expected: Dec 2025",
+    period: "Completed: Dec 2025",
     startDate: "2024-01",
     endDate: "2025-12",
     description: "Master of Business Administration specializing in Information Technology, focusing on technology management, digital transformation, and strategic IT leadership."

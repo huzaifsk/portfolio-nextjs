@@ -24,12 +24,12 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
       : posts.filter((post) => post.tags.includes(activeTag));
 
   return (
-    <div className="space-y-10">
+    <div>
       {allTags.length > 0 && (
         <div
           role="group"
           aria-label="Filter articles by topic"
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-1.5 border-b border-[var(--grid-border-color)] px-5 py-4 sm:px-8"
         >
           {["All", ...allTags].map((tag) => {
             const isSelected = activeTag === tag;
@@ -39,10 +39,10 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActiveTag(tag)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
                   isSelected
-                    ? "bg-black text-white dark:bg-white dark:text-black"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+                    ? "border-[var(--grid-text-primary)] bg-[var(--grid-text-primary)] text-[var(--grid-surface)]"
+                    : "border-[var(--grid-border-color)] bg-transparent text-[var(--grid-text-secondary)] hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)]"
                 }`}
               >
                 {tag}
@@ -52,22 +52,15 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
         </div>
       )}
 
-      <div className="space-y-8">
-        {filteredPosts.map((post, index) => (
-          <article
-            key={post.slug}
-            className={
-              index > 0
-                ? "border-t border-gray-200 pt-8 dark:border-gray-800"
-                : undefined
-            }
-          >
+      <div className="divide-y divide-[var(--grid-border-color)]">
+        {filteredPosts.map((post) => (
+          <article key={post.slug}>
             <Link
               href={`/blog/${post.slug}`}
-              className="group block space-y-2.5"
+              className="group block space-y-2.5 px-5 py-6 transition-colors hover:bg-[var(--grid-surface-elevated)] sm:px-8"
             >
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                <h2 className="inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight text-black transition-colors group-hover:text-gray-600 dark:text-white dark:group-hover:text-gray-300">
+                <h2 className="inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight text-[var(--grid-text-primary)]">
                   <span>{post.title}</span>
                   <ArrowUpRight
                     aria-hidden="true"
@@ -76,17 +69,17 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
                 </h2>
                 <time
                   dateTime={post.date}
-                  className="shrink-0 text-xs tabular-nums text-gray-500 dark:text-gray-500 sm:text-sm"
+                  className="shrink-0 text-xs tabular-nums text-[var(--grid-text-secondary)] sm:text-sm"
                 >
                   {formatShortDate(post.date)}
                 </time>
               </div>
 
-              <p className="max-w-[65ch] text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--grid-text-secondary)]">
                 {post.excerpt}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-gray-500 dark:text-gray-500">
+              <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-[var(--grid-text-secondary)]">
                 <span>{post.readingTime}</span>
                 {post.tags.length > 0 && (
                   <>
@@ -95,7 +88,7 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
                       {post.tags.map((tag) => (
                         <li
                           key={tag}
-                          className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                          className="border border-[var(--grid-border-color)] px-2 py-0.5 text-xs font-medium text-[var(--grid-text-secondary)]"
                         >
                           {tag}
                         </li>

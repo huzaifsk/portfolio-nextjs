@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getAllPosts } from "@/lib/mdx";
 import { BlogArchive } from "@/components/blog-archive";
+import { SectionDivider } from "@/components/ui/section-divider";
 import { personalData } from "@/data/personal";
 import { siteConfig } from "@/data/site";
 
@@ -94,33 +95,35 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="pt-8 sm:pt-12 pb-12 space-y-10">
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
-            >
-              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-              Back to portfolio
-            </Link>
+      <SectionDivider />
 
-            <a
-              href="/feed.xml"
-              className="text-xs text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
-            >
-              RSS feed
-            </a>
-          </div>
+      <section className="editorial-screen-rule">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-3.5 sm:px-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)] sm:text-sm"
+          >
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            Back to portfolio
+          </Link>
 
-          <div className="space-y-3">
-            <h1 className="text-heading text-black dark:text-white">Blog</h1>
-            <p className="max-w-2xl text-subheading text-gray-600 dark:text-gray-400">
-              Notes on React, Next.js, TypeScript, Core Web Vitals, and building
-              accessible frontend architecture.
-            </p>
-          </div>
+          <a
+            href="/feed.xml"
+            className="border border-[var(--grid-border-color)] px-2.5 py-1 text-xs text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface)] hover:text-[var(--grid-text-primary)]"
+          >
+            RSS feed
+          </a>
         </div>
+
+        <div className="space-y-3 px-5 py-8 sm:px-8 sm:py-10">
+          <h1 className="text-heading text-[var(--grid-text-primary)]">Blog</h1>
+          <p className="max-w-2xl text-subheading text-[var(--grid-text-secondary)]">
+            Notes on React, Next.js, TypeScript, Core Web Vitals, and building
+            accessible frontend architecture.
+          </p>
+        </div>
+
+        <SectionDivider />
 
         <BlogArchive posts={posts} />
       </section>
