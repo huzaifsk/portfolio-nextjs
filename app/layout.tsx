@@ -3,6 +3,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PageWrapper } from "@/components/page-wrapper";
 import { Analytics } from "@vercel/analytics/next";
+import { DeferredPixelShatter } from "@/components/deferred-pixel-shatter";
+import { resolveAvailableSprites } from "@/lib/pixel-shatter-sprites.server";
 import { defaultMetadata, defaultViewport } from "@/data/site";
 
 export const metadata = defaultMetadata;
@@ -13,6 +15,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const availableSprites = resolveAvailableSprites();
+
   return (
     <html lang="en" suppressHydrationWarning>
       {/*
@@ -34,6 +38,7 @@ export default function RootLayout({
           <PageWrapper>{children}</PageWrapper>
         </ThemeProvider>
         <Analytics />
+        <DeferredPixelShatter availableSprites={availableSprites} />
       </body>
     </html>
   );
