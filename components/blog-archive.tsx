@@ -39,10 +39,10 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActiveTag(tag)}
-                className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-none border px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] transition-colors duration-150 ${
                   isSelected
-                    ? "border-[var(--grid-text-primary)] bg-[var(--grid-text-primary)] text-[var(--grid-surface)]"
-                    : "border-[var(--grid-border-color)] bg-transparent text-[var(--grid-text-secondary)] hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)]"
+                    ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                    : "border-[var(--grid-border-color)] bg-transparent text-[var(--grid-text-secondary)] hover:border-[var(--grid-border-strong)] hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)]"
                 }`}
               >
                 {tag}
@@ -52,55 +52,60 @@ export function BlogArchive({ posts }: { posts: BlogPost[] }) {
         </div>
       )}
 
-      <div className="divide-y divide-[var(--grid-border-color)]">
-        {filteredPosts.map((post) => (
-          <article key={post.slug}>
-            <Link
-              href={`/blog/${post.slug}`}
-              className="group block space-y-2.5 px-5 py-6 transition-colors hover:bg-[var(--grid-surface-elevated)] sm:px-8"
-            >
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                <h2 className="inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight text-[var(--grid-text-primary)]">
-                  <span>{post.title}</span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 shrink-0 opacity-0 transition-all duration-200 group-hover:translate-x-px group-hover:-translate-y-px group-hover:opacity-100 motion-reduce:transition-none"
-                  />
-                </h2>
+      {filteredPosts.length === 0 ? (
+        <div className="px-5 py-12 text-xs uppercase tracking-wider text-[var(--grid-text-secondary)] sm:px-8">
+          No posts match the selected topic.
+        </div>
+      ) : (
+        <div className="divide-y divide-[var(--grid-border-color)]">
+          {filteredPosts.map((post) => (
+            <article key={post.slug}>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="group grid grid-cols-1 gap-2 px-5 py-6 transition-colors duration-150 hover:bg-[var(--grid-surface-elevated)] sm:grid-cols-[136px_1fr_auto] sm:items-start sm:gap-6 sm:px-8"
+              >
                 <time
                   dateTime={post.date}
-                  className="shrink-0 text-xs tabular-nums text-[var(--grid-text-secondary)] sm:text-sm"
+                  className="shrink-0 text-[11px] uppercase tabular-nums tracking-[0.08em] text-[var(--grid-text-secondary)] sm:pt-1"
                 >
                   {formatShortDate(post.date)}
                 </time>
-              </div>
 
-              <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--grid-text-secondary)]">
-                {post.excerpt}
-              </p>
+                <div className="min-w-0 space-y-2.5">
+                  <h2 className="text-base font-medium leading-snug text-[var(--grid-text-primary)]">
+                    {post.title}
+                  </h2>
 
-              <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-[var(--grid-text-secondary)]">
-                <span>{post.readingTime}</span>
-                {post.tags.length > 0 && (
-                  <>
-                    <span aria-hidden="true">&middot;</span>
-                    <ul className="flex flex-wrap gap-1.5">
+                  <p className="max-w-[60ch] text-xs leading-relaxed text-[var(--grid-text-secondary)] sm:text-sm">
+                    {post.excerpt}
+                  </p>
+
+                  {post.tags.length > 0 && (
+                    <ul className="flex flex-wrap gap-1.5 pt-0.5">
                       {post.tags.map((tag) => (
                         <li
                           key={tag}
-                          className="border border-[var(--grid-border-color)] px-2 py-0.5 text-xs font-medium text-[var(--grid-text-secondary)]"
+                          className="rounded-none border border-[var(--grid-border-color)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--grid-text-secondary)]"
                         >
                           {tag}
                         </li>
                       ))}
                     </ul>
-                  </>
-                )}
-              </div>
-            </Link>
-          </article>
-        ))}
-      </div>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-[var(--grid-text-secondary)] sm:flex-col sm:items-end sm:pt-1">
+                  <span className="tabular-nums">{post.readingTime}</span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-px group-hover:-translate-y-px motion-reduce:transition-none"
+                  />
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

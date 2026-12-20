@@ -20,15 +20,16 @@ export function BlogList({ posts, totalCount }: BlogListProps) {
   return (
     <section id="blog" className="editorial-screen-rule">
       <SectionHeading
+        index="06"
         action={
           <Link
             href="/blog"
-            className="group/more inline-flex items-center gap-1 text-xs font-medium text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)]"
+            className="group/more inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.1em] text-[var(--grid-text-secondary)] transition-colors duration-150 hover:text-[var(--grid-text-primary)]"
           >
-            <span>See all ({allCount})</span>
+            <span>All ({allCount})</span>
             <ArrowRight
               aria-hidden="true"
-              className="size-3.5 transition-transform duration-200 ease-out group-hover/more:translate-x-0.5 motion-reduce:transition-none"
+              className="size-3.5 transition-transform duration-150 ease-out group-hover/more:translate-x-0.5 motion-reduce:transition-none"
             />
           </Link>
         }
@@ -42,45 +43,44 @@ export function BlogList({ posts, totalCount }: BlogListProps) {
             <article>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group block space-y-2.5 px-5 py-6 transition-colors hover:bg-[var(--grid-surface-elevated)] sm:px-8"
+                className="group grid grid-cols-1 gap-2 px-5 py-6 transition-colors duration-150 hover:bg-[var(--grid-surface-elevated)] sm:grid-cols-[136px_1fr_auto] sm:items-start sm:gap-6 sm:px-8"
               >
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <h3 className="inline-flex items-center gap-1.5 text-base font-semibold tracking-tight text-[var(--grid-text-primary)]">
-                    <span>{post.title}</span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-3.5 shrink-0 opacity-0 transition-all duration-200 group-hover:translate-x-px group-hover:-translate-y-px group-hover:opacity-100 motion-reduce:transition-none"
-                    />
+                <time
+                  dateTime={post.date}
+                  className="shrink-0 text-[11px] uppercase tabular-nums tracking-[0.08em] text-[var(--grid-text-secondary)] sm:pt-1"
+                >
+                  {formatPostDate(post.date, "short")}
+                </time>
+
+                <div className="min-w-0 space-y-2.5">
+                  <h3 className="text-sm font-medium leading-snug text-[var(--grid-text-primary)] sm:text-base">
+                    {post.title}
                   </h3>
-                  <time
-                    dateTime={post.date}
-                    className="shrink-0 text-xs tabular-nums text-[var(--grid-text-secondary)] sm:text-sm"
-                  >
-                    {formatPostDate(post.date, "short")}
-                  </time>
+
+                  <p className="max-w-[60ch] text-xs leading-relaxed text-[var(--grid-text-secondary)] sm:text-sm">
+                    {post.excerpt}
+                  </p>
+
+                  {post.tags.length > 0 && (
+                    <ul className="flex flex-wrap gap-1.5 pt-0.5">
+                      {post.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-none border border-[var(--grid-border-color)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--grid-text-secondary)]"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
-                <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--grid-text-secondary)]">
-                  {post.excerpt}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-[var(--grid-text-secondary)]">
-                  <span>{post.readingTime}</span>
-                  {post.tags.length > 0 && (
-                    <>
-                      <span aria-hidden="true">&middot;</span>
-                      <ul className="flex flex-wrap gap-1.5">
-                        {post.tags.map((tag) => (
-                          <li
-                            key={tag}
-                            className="border border-[var(--grid-border-color)] px-2 py-0.5 text-xs font-medium text-[var(--grid-text-secondary)]"
-                          >
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
+                <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-[var(--grid-text-secondary)] sm:flex-col sm:items-end sm:pt-1">
+                  <span className="tabular-nums">{post.readingTime}</span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-px group-hover:-translate-y-px motion-reduce:transition-none"
+                  />
                 </div>
               </Link>
             </article>
@@ -90,12 +90,12 @@ export function BlogList({ posts, totalCount }: BlogListProps) {
         <div className="px-5 py-4 sm:px-8">
           <Link
             href="/blog"
-            className="group/more inline-flex items-center gap-1.5 text-sm font-medium text-[var(--grid-text-primary)] transition-colors hover:text-[var(--grid-text-secondary)]"
+            className="group/more inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.1em] text-[var(--grid-text-primary)] transition-colors duration-150 hover:text-[var(--grid-text-secondary)]"
           >
             <span>See more{allCount > posts.length ? ` (${allCount} posts)` : ""}</span>
             <ArrowRight
               aria-hidden="true"
-              className="size-3.5 transition-transform duration-200 ease-out group-hover/more:translate-x-0.5 motion-reduce:transition-none"
+              className="size-3.5 transition-transform duration-150 ease-out group-hover/more:translate-x-0.5 motion-reduce:transition-none"
             />
           </Link>
         </div>

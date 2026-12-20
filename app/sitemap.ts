@@ -10,7 +10,7 @@ import { getAllPosts } from "@/lib/mdx";
  * touch nothing a visitor would notice, tells crawlers nothing useful about
  * actual staleness.
  */
-const LAST_CONTENT_UPDATE = new Date("2026-12-17");
+const LAST_CONTENT_UPDATE = new Date("2026-12-21");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectImages = projects

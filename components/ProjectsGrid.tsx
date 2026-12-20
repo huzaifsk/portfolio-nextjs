@@ -10,7 +10,7 @@ import { GitHubIcon } from "@/components/social-icons";
 export function ProjectsGrid() {
   return (
     <section id="projects" className="editorial-screen-rule">
-      <SectionHeading>Selected work</SectionHeading>
+      <SectionHeading index="05">Selected work</SectionHeading>
 
       <div className="divide-y divide-[var(--grid-border-color)]">
         {projects.map((project, index) => (
@@ -31,7 +31,7 @@ export function ProjectsGrid() {
                         width={1200}
                         height={750}
                         sizes="(min-width: 1024px) 60vw, 100vw"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        className="h-full w-full object-cover object-top grayscale opacity-90 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none"
                         loading="lazy"
                       />
                     ) : (
@@ -60,30 +60,33 @@ export function ProjectsGrid() {
               })()}
 
               <div className="flex items-baseline justify-between gap-4 border-b border-[var(--grid-border-color)] pb-4">
-                <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-[var(--grid-text-primary)]">
-                  {project.title}
+                <h3 className="flex items-center gap-2.5 text-base font-medium uppercase tracking-[0.06em] text-[var(--grid-text-primary)]">
+                  <span className="text-xs tabular-nums text-[var(--grid-text-secondary)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{project.title}</span>
                   {project.link && <LiveDot />}
                 </h3>
-                <span className="shrink-0 text-sm tabular-nums text-[var(--grid-text-secondary)]">
+                <span className="shrink-0 text-xs uppercase tabular-nums tracking-wider text-[var(--grid-text-secondary)]">
                   {project.year}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr]">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
                 <div className="space-y-4">
-                  <p className="text-base font-medium leading-relaxed text-[var(--grid-text-primary)]">
+                  <p className="text-sm font-medium leading-relaxed text-[var(--grid-text-primary)]">
                     {project.summary}
                   </p>
-                  <p className="text-sm leading-relaxed text-[var(--grid-text-secondary)]">
+                  <p className="text-xs leading-relaxed text-[var(--grid-text-secondary)] sm:text-sm">
                     {project.description}
                   </p>
-                  <p className="border-l border-[var(--grid-border-color)] pl-4 text-sm leading-relaxed text-[var(--grid-text-secondary)]">
+                  <p className="border-l border-[var(--grid-border-strong)] pl-4 text-xs leading-relaxed text-[var(--grid-text-secondary)]">
                     {project.impact}
                   </p>
                 </div>
 
-                <div className="space-y-2 border-t border-[var(--grid-border-color)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--grid-text-primary)]">
+                <div className="space-y-3 border-t border-[var(--grid-border-color)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+                  <h4 className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--grid-text-primary)]">
                     Highlights
                   </h4>
                   <ul className="space-y-2">
@@ -107,7 +110,7 @@ export function ProjectsGrid() {
                   {project.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="border border-[var(--grid-border-color)] px-2 py-0.5 text-xs font-medium text-[var(--grid-text-secondary)]"
+                      className="rounded-none border border-[var(--grid-border-color)] px-2 py-0.5 text-[11px] uppercase tracking-wider text-[var(--grid-text-secondary)]"
                     >
                       {tag}
                     </li>

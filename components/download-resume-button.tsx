@@ -16,7 +16,7 @@ export function DownloadResumeButton() {
               rel="noopener noreferrer"
               download="Huzaif_Shaikh_Resume.pdf"
               aria-label="Download Huzaif Shaikh Resume (PDF)"
-              className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-gray-800 hover:bg-gray-700 dark:bg-gray-200 dark:hover:bg-gray-300 text-white dark:text-black rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 active:scale-95"
+              className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-none border border-[var(--grid-border-strong)] bg-[var(--grid-surface)] text-[var(--grid-text-primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors duration-150"
             >
               <Download className="size-4 sm:size-5" />
             </Link>

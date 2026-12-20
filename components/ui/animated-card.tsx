@@ -19,9 +19,7 @@ export function AnimatedCard({ className, children, delay = 0 }: AnimatedCardPro
       viewport={{ once: true }}
       whileHover={{ y: -5 }}
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white/50 p-6 backdrop-blur-sm transition-all duration-300",
-        "dark:border-zinc-800 dark:bg-zinc-900/50",
-        "hover:shadow-lg hover:shadow-zinc-200/20 dark:hover:shadow-zinc-800/20",
+        "rounded-none border border-[var(--grid-border-color)] bg-[var(--grid-surface)] p-6 transition-colors duration-150 hover:border-[var(--grid-border-strong)]",
         className
       )}
     >
@@ -47,7 +45,7 @@ export function TimelineCard({ className, children, delay = 0, isLast = false }:
       )} />
       
       {/* Timeline dot */}
-      <div className="absolute -left-1.5 top-2 h-3 w-3 rounded-full border-2 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900" />
+      <div className="absolute -left-1.5 top-2 h-3 w-3 rounded-none border border-[var(--grid-border-strong)] bg-[var(--grid-surface)]" />
       
       <motion.div
         initial={{ opacity: 0, x: -20 }}
@@ -55,8 +53,7 @@ export function TimelineCard({ className, children, delay = 0, isLast = false }:
         transition={{ duration: 0.5, delay }}
         viewport={{ once: true }}
         className={cn(
-          "rounded-xl border border-zinc-200 bg-white/50 p-6 backdrop-blur-sm",
-          "dark:border-zinc-800 dark:bg-zinc-900/50",
+          "rounded-none border border-[var(--grid-border-color)] bg-[var(--grid-surface)] p-6",
           className
         )}
       >

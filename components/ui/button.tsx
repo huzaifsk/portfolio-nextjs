@@ -3,12 +3,12 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 const buttonVariants = ({ variant = "default", size = "default" }: { variant?: "default" | "outline" | "ghost"; size?: "default" | "sm" | "lg" | "icon" }) => {
-  const baseStyles = "inline-flex items-center justify-center rounded-none font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)] disabled:pointer-events-none disabled:opacity-50";
+  const baseStyles = "inline-flex items-center justify-center rounded-none font-mono font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)] disabled:pointer-events-none disabled:opacity-50";
   
   const variants = {
-    default: "border border-transparent bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-[#F5F5F5] dark:text-[#080808] dark:hover:bg-zinc-200",
-    outline: "border border-[var(--grid-border-color)] bg-transparent text-[var(--grid-text-primary)] hover:bg-[var(--grid-surface-elevated)]",
-    ghost: "hover:bg-[var(--grid-surface-elevated)]"
+    default: "border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-85",
+    outline: "border border-[var(--grid-border-color)] bg-transparent text-[var(--grid-text-primary)] hover:border-[var(--grid-border-strong)] hover:bg-[var(--grid-surface-elevated)]",
+    ghost: "border border-transparent hover:bg-[var(--grid-surface-elevated)]"
   };
 
   const sizes = {

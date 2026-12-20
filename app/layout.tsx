@@ -1,10 +1,9 @@
-import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PageWrapper } from "@/components/page-wrapper";
 import { Analytics } from "@vercel/analytics/next";
-import { DeferredPixelShatter } from "@/components/deferred-pixel-shatter";
-import { resolveAvailableSprites } from "@/lib/pixel-shatter-sprites.server";
+import { DeferredAsciiManta } from "@/components/deferred-manta";
 import { defaultMetadata, defaultViewport } from "@/data/site";
 
 export const metadata = defaultMetadata;
@@ -15,8 +14,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const availableSprites = resolveAvailableSprites();
-
   return (
     <html lang="en" suppressHydrationWarning>
       {/*
@@ -26,7 +23,7 @@ export default function RootLayout({
         actually needs first.
       */}
       <body
-        className={`${GeistSans.variable} antialiased bg-[var(--grid-surface)] text-[var(--grid-text-primary)]`}
+        className={`${GeistMono.variable} font-mono antialiased bg-[var(--grid-surface)] text-[var(--grid-text-primary)]`}
         suppressHydrationWarning
       >
         <ThemeProvider
@@ -38,7 +35,7 @@ export default function RootLayout({
           <PageWrapper>{children}</PageWrapper>
         </ThemeProvider>
         <Analytics />
-        <DeferredPixelShatter availableSprites={availableSprites} />
+        <DeferredAsciiManta />
       </body>
     </html>
   );

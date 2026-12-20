@@ -101,7 +101,7 @@ export default function BlogPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-3.5 sm:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)] sm:text-sm"
+            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-[var(--grid-text-secondary)] transition-colors hover:text-[var(--grid-text-primary)]"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Back to portfolio
@@ -109,7 +109,7 @@ export default function BlogPage() {
 
           <a
             href="/feed.xml"
-            className="border border-[var(--grid-border-color)] px-2.5 py-1 text-xs text-[var(--grid-text-secondary)] transition-colors hover:bg-[var(--grid-surface)] hover:text-[var(--grid-text-primary)]"
+            className="rounded-none border border-[var(--grid-border-color)] px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] text-[var(--grid-text-secondary)] transition-colors hover:border-[var(--grid-border-strong)] hover:bg-[var(--grid-surface)] hover:text-[var(--grid-text-primary)]"
           >
             RSS feed
           </a>

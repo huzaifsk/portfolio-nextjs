@@ -21,8 +21,8 @@ export default function NotFound() {
       <SectionDivider />
       <section className="editorial-screen-rule">
       <div className="border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-3.5 sm:px-8">
-        <p className="text-xs font-medium uppercase tracking-widest text-[var(--grid-text-secondary)]">
-          404 Error
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--grid-text-secondary)]">
+          404 / Error
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export default function NotFound() {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href="/"
-            className={cn(buttonVariants({}), "inline-flex items-center gap-2 text-sm")}
+            className={cn(buttonVariants({}), "inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em]")}
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Back to portfolio
@@ -48,14 +48,14 @@ export default function NotFound() {
 
           <Link
             href="/#projects"
-            className={cn(buttonVariants({ variant: "outline" }), "text-sm")}
+            className={cn(buttonVariants({ variant: "outline" }), "text-xs uppercase tracking-[0.08em]")}
           >
             View selected work
           </Link>
 
           <Link
             href="/blog"
-            className={cn(buttonVariants({ variant: "outline" }), "text-sm")}
+            className={cn(buttonVariants({ variant: "outline" }), "text-xs uppercase tracking-[0.08em]")}
           >
             Read blog
           </Link>

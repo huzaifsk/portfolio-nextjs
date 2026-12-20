@@ -3,7 +3,10 @@
 import { useEffect, useState, type ComponentType } from "react";
 
 type IdleWindow = Window & {
-  requestIdleCallback?: (callback: () => void) => number;
+  requestIdleCallback?: (
+    callback: () => void,
+    options?: { timeout?: number }
+  ) => number;
   cancelIdleCallback?: (id: number) => void;
 };
 
@@ -23,7 +26,7 @@ export function DeferredDock() {
     };
 
     if (idleWindow.requestIdleCallback) {
-      const idleId = idleWindow.requestIdleCallback(loadDock);
+      const idleId = idleWindow.requestIdleCallback(loadDock, { timeout: 1500 });
       return () => {
         cancelled = true;
         idleWindow.cancelIdleCallback?.(idleId);

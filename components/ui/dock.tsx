@@ -36,7 +36,7 @@ const DEFAULT_DISABLEMAGNIFICATION = false
   into account.
 */
 const dockVariants = cva(
-  "mx-auto flex h-14 sm:h-[52px] w-max items-center justify-center gap-0.5 sm:gap-1 rounded-full border border-gray-200/50 dark:border-gray-700 bg-white/80 dark:bg-black/80 backdrop-blur-xl p-2 shadow-md"
+  "mx-auto flex h-14 sm:h-[52px] w-max items-center justify-center gap-0.5 sm:gap-1 rounded-none border border-[var(--grid-border-strong)] bg-[var(--grid-surface)] p-1.5"
 )
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
@@ -144,8 +144,8 @@ const DockIcon = ({
       ref={ref}
       style={{ width: scaleSize, height: scaleSize, padding }}
       className={cn(
-        "flex aspect-square cursor-pointer items-center justify-center rounded-full  transition-colors",
-        disableMagnification && "hover:bg-gray-200 dark:hover:bg-gray-800",
+        "flex aspect-square cursor-pointer items-center justify-center rounded-none transition-colors",
+        disableMagnification && "hover:bg-[var(--grid-surface-elevated)]",
         className
       )}
       {...props}

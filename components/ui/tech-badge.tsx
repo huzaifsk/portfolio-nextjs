@@ -64,7 +64,7 @@ function TechBadgeIcon({
       height={14}
       loading="lazy"
       aria-hidden="true"
-      className="h-3.5 w-3.5 shrink-0 object-contain grayscale opacity-80 transition duration-200 group-hover:grayscale-0 group-hover:opacity-100"
+      className="h-3.5 w-3.5 shrink-0 object-contain grayscale opacity-80 transition-opacity duration-150 group-hover:opacity-100"
     />
   );
 }
@@ -87,7 +87,7 @@ export function TechBadge({
   return (
     <span
       className={cn(
-        "group inline-flex items-center border border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] font-mono transition-colors hover:border-foreground/25 dark:bg-[#151515]",
+        "group inline-flex items-center rounded-none border border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] font-mono transition-colors duration-150 hover:border-[var(--grid-border-strong)]",
         size === "md" &&
           "h-7 gap-2 px-2.5 text-xs text-[var(--grid-text-primary)]",
         size === "sm" &&

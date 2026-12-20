@@ -8,7 +8,7 @@
   Location: Mumbai, India
 
 /* SITE */
-  Last update: 2026/12/10
+  Last update: 2026/12/21
   Language: English
   Standards: HTML5, CSS3, TypeScript, WCAG 2.1 AA, Schema.org JSON-LD
-  Stack: Next.js, React, Tailwind CSS, Radix UI, Framer Motion
+  Stack: Next.js, React, TypeScript, Tailwind CSS, Radix UI, Motion

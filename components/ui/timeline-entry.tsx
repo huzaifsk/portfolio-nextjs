@@ -34,13 +34,13 @@ export function TimelineEntry({
     <Reveal delay={delay} className="px-5 py-6 sm:px-8 sm:py-8">
       <div className="grid grid-cols-[2.5rem_1fr] gap-x-4 sm:grid-cols-[3rem_1fr] sm:gap-x-5">
         <div className="relative flex flex-col items-center pt-0.5">
-          <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border border-[var(--grid-border-color)] bg-white p-1.5 dark:bg-[var(--grid-surface-elevated)] sm:h-12 sm:w-12">
+          <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-none border border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] p-1.5 sm:h-12 sm:w-12">
             <Image
               src={logoSrc}
               alt={logoAlt}
               width={48}
               height={48}
-              className="h-full w-full object-contain"
+              className="h-full w-full object-contain grayscale contrast-110"
               loading="lazy"
             />
           </div>

@@ -8,11 +8,13 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-grid-border: var(--grid-border-color);
+  --color-grid-border-strong: var(--grid-border-strong);
   --color-grid-surface: var(--grid-surface);
   --color-grid-elevated: var(--grid-surface-elevated);
   --color-grid-primary: var(--grid-text-primary);
   --color-grid-secondary: var(--grid-text-secondary);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,17 +48,18 @@
   --radius-md: 0px;
   --radius-lg: 0px;
   --radius-xl: 0px;
+  --radius-full: 0px;
 }
 
 :root {
   --radius: 0px;
   --grid-border-width: 1px;
-  --grid-border-color: rgba(0, 0, 0, 0.1);
-  --grid-divider-height: 2.125rem;
-  --grid-divider-stripe: rgba(0, 0, 0, 0.06);
+  --grid-border-color: rgba(158, 158, 158, 0.45);
+  --grid-border-strong: #525252;
+  --grid-divider-height: 2rem;
   --grid-surface: #ffffff;
-  --grid-surface-elevated: #fafafa;
-  --grid-text-primary: #111111;
+  --grid-surface-elevated: #f2f2f2;
+  --grid-text-primary: #141414;
   --grid-text-secondary: #525252;
 
   --background: var(--grid-surface);
@@ -65,7 +68,7 @@
   --card-foreground: var(--grid-text-primary);
   --popover: var(--grid-surface);
   --popover-foreground: var(--grid-text-primary);
-  --primary: #111111;
+  --primary: #141414;
   --primary-foreground: #ffffff;
   --secondary: var(--grid-surface-elevated);
   --secondary-foreground: var(--grid-text-primary);
@@ -73,33 +76,33 @@
   --muted-foreground: var(--grid-text-secondary);
   --accent: var(--grid-surface-elevated);
   --accent-foreground: var(--grid-text-primary);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: #333333;
   --border: var(--grid-border-color);
   --input: var(--grid-border-color);
-  --ring: rgba(0, 0, 0, 0.3);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --ring: #525252;
+  --chart-1: #141414;
+  --chart-2: #3a3a3a;
+  --chart-3: #666666;
+  --chart-4: #9e9e9e;
+  --chart-5: #bbbbbb;
   --sidebar: var(--grid-surface);
   --sidebar-foreground: var(--grid-text-primary);
-  --sidebar-primary: #111111;
+  --sidebar-primary: #141414;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--grid-surface-elevated);
   --sidebar-accent-foreground: var(--grid-text-primary);
   --sidebar-border: var(--grid-border-color);
-  --sidebar-ring: rgba(0, 0, 0, 0.3);
+  --sidebar-ring: #525252;
 }
 
 .dark {
   --grid-border-width: 1px;
-  --grid-border-color: rgba(255, 255, 255, 0.12);
-  --grid-divider-stripe: rgba(255, 255, 255, 0.08);
-  --grid-surface: #080808;
-  --grid-surface-elevated: #0e0e0e;
-  --grid-text-primary: #f5f5f5;
-  --grid-text-secondary: #999999;
+  --grid-border-color: rgba(158, 158, 158, 0.28);
+  --grid-border-strong: #9e9e9e;
+  --grid-surface: #000000;
+  --grid-surface-elevated: #0a0a0a;
+  --grid-text-primary: #bbbbbb;
+  --grid-text-secondary: #9e9e9e;
 
   --background: var(--grid-surface);
   --foreground: var(--grid-text-primary);
@@ -107,53 +110,56 @@
   --card-foreground: var(--grid-text-primary);
   --popover: var(--grid-surface);
   --popover-foreground: var(--grid-text-primary);
-  --primary: #f5f5f5;
-  --primary-foreground: #080808;
+  --primary: #bbbbbb;
+  --primary-foreground: #000000;
   --secondary: var(--grid-surface-elevated);
   --secondary-foreground: var(--grid-text-primary);
   --muted: var(--grid-surface-elevated);
   --muted-foreground: var(--grid-text-secondary);
   --accent: var(--grid-surface-elevated);
   --accent-foreground: var(--grid-text-primary);
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: #bbbbbb;
   --border: var(--grid-border-color);
   --input: var(--grid-border-color);
-  --ring: rgba(255, 255, 255, 0.35);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
+  --ring: #9e9e9e;
+  --chart-1: #bbbbbb;
+  --chart-2: #9e9e9e;
+  --chart-3: #757575;
+  --chart-4: #525252;
+  --chart-5: #2e2e2e;
   --sidebar: var(--grid-surface);
   --sidebar-foreground: var(--grid-text-primary);
-  --sidebar-primary: #f5f5f5;
-  --sidebar-primary-foreground: #080808;
+  --sidebar-primary: #bbbbbb;
+  --sidebar-primary-foreground: #000000;
   --sidebar-accent: var(--grid-surface-elevated);
   --sidebar-accent-foreground: var(--grid-text-primary);
   --sidebar-border: var(--grid-border-color);
-  --sidebar-ring: rgba(255, 255, 255, 0.35);
+  --sidebar-ring: #9e9e9e;
 }
 
-/* Typography Scale - Minimal */
+/* Typography Scale - Monospace Editorial */
 .text-heading {
-  font-size: clamp(2rem, 4vw, 2.625rem);
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
 
 .text-subheading {
-  font-size: 16px;
-  line-height: 1.55;
-}
-
-.text-normal {
-  font-size: 14px;
-  font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
-/* Editorial grid helpers (chanhdai.com-inspired shared 1px rule system) */
+.text-normal {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Editorial flat 1px rule system (zero gradients, zero textures) */
 .editorial-screen-rule {
   position: relative;
 }
@@ -174,13 +180,6 @@
   height: var(--grid-divider-height);
   width: 100%;
   background-color: var(--grid-surface);
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent 0px,
-    transparent 10px,
-    var(--grid-divider-stripe) 11px,
-    transparent 13px
-  );
 }
 
 .editorial-section-divider::before,
@@ -217,24 +216,26 @@ body {
   overflow-x: clip;
   background-color: var(--grid-surface);
   color: var(--grid-text-primary);
+  font-family: var(--font-mono);
 }
 
-/* Custom scrollbar */
+/* Custom flat monochrome scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--grid-surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(153, 153, 153, 0.35);
+  background: rgba(158, 158, 158, 0.35);
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(153, 153, 153, 0.55);
+  background: #9e9e9e;
 }
 
 /* Prose customization */
@@ -245,6 +246,12 @@ body {
   --tw-prose-bold: var(--grid-text-primary);
   --tw-prose-code: var(--grid-text-primary);
   --tw-prose-pre-bg: var(--grid-surface-elevated);
+  --tw-prose-bullets: var(--grid-text-secondary);
+  --tw-prose-counters: var(--grid-text-secondary);
+  --tw-prose-hr: var(--grid-border-color);
+  --tw-prose-quotes: var(--grid-text-primary);
+  --tw-prose-quote-borders: var(--grid-border-strong);
+  font-family: var(--font-mono);
 }
 
 .dark .prose {
@@ -254,9 +261,14 @@ body {
   --tw-prose-bold: var(--grid-text-primary);
   --tw-prose-code: var(--grid-text-primary);
   --tw-prose-pre-bg: var(--grid-surface-elevated);
+  --tw-prose-bullets: var(--grid-text-secondary);
+  --tw-prose-counters: var(--grid-text-secondary);
+  --tw-prose-hr: var(--grid-border-color);
+  --tw-prose-quotes: var(--grid-text-primary);
+  --tw-prose-quote-borders: var(--grid-border-strong);
 }
 
-/* Shiki dual-theme support for rehype-pretty-code */
+/* Monochrome flat code blocks (no accent hues from Shiki) */
 .prose pre {
   overflow-x: auto;
   border-radius: 0;
@@ -265,16 +277,14 @@ body {
   padding: 1rem 1.25rem;
   font-size: 0.8125rem;
   line-height: 1.65;
+  box-shadow: none;
 }
 
 .prose [data-rehype-pretty-code-figure] code,
-.prose [data-rehype-pretty-code-figure] code span {
-  color: var(--shiki-light);
-}
-
+.prose [data-rehype-pretty-code-figure] code span,
 .dark .prose [data-rehype-pretty-code-figure] code,
 .dark .prose [data-rehype-pretty-code-figure] code span {
-  color: var(--shiki-dark);
+  color: var(--grid-text-primary) !important;
 }
 
 .prose :not(pre) > code {

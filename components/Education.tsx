@@ -14,7 +14,7 @@ const getEducationLogo = (institution: string) => {
 export function Education() {
   return (
     <section id="education" className="editorial-screen-rule">
-      <SectionHeading>Education</SectionHeading>
+      <SectionHeading index="04">Education</SectionHeading>
 
       <div className="divide-y divide-[var(--grid-border-color)]">
         {education.map((edu, index) => (
@@ -35,15 +35,15 @@ export function Education() {
           >
             <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div className="min-w-0 flex-1">
-                <h3 className="text-base font-semibold tracking-tight text-[var(--grid-text-primary)]">
+                <h3 className="text-sm font-medium uppercase tracking-[0.06em] text-[var(--grid-text-primary)]">
                   {edu.institution}
                 </h3>
-                <p className="mt-0.5 text-sm text-[var(--grid-text-secondary)]">
+                <p className="mt-1 text-xs text-[var(--grid-text-secondary)]">
                   {edu.degree}, {edu.field}
                 </p>
               </div>
 
-              <span className="shrink-0 text-xs tabular-nums text-[var(--grid-text-secondary)] sm:text-sm">
+              <span className="shrink-0 text-xs uppercase tabular-nums tracking-wider text-[var(--grid-text-secondary)]">
                 {edu.period}
               </span>
             </div>

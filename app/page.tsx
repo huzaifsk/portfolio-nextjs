@@ -27,6 +27,7 @@ export default function Home() {
         "@type": "Person",
         "@id": personId,
         name: personalData.name,
+        alternateName: "huzaifsk",
         givenName: "Huzaif",
         familyName: "Shaikh",
         jobTitle: personalData.role,
@@ -94,7 +95,8 @@ export default function Home() {
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
         about: { "@id": personId },
-        dateModified: "2026-12-17",
+        inLanguage: "en-US",
+        dateModified: "2026-12-21",
       },
       {
         "@type": "ItemList",

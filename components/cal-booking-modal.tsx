@@ -39,7 +39,7 @@ export function CalBookingModal() {
           type="button"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "inline-flex items-center gap-2 text-sm"
+            "inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em]"
           )}
         >
           <Calendar aria-hidden="true" className="h-4 w-4" />
@@ -50,7 +50,7 @@ export function CalBookingModal() {
       <DialogContent className="w-[calc(100%-1.5rem)] max-w-4xl sm:max-w-4xl gap-0 overflow-hidden border-[var(--grid-border-color)] bg-[var(--grid-surface)] p-0">
         <DialogHeader className="flex flex-row items-center justify-between gap-4 border-b border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] px-5 py-4 pr-12 text-left">
           <div className="space-y-0.5">
-            <DialogTitle className="text-base font-semibold text-[var(--grid-text-primary)]">
+            <DialogTitle className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--grid-text-primary)]">
               Schedule a call
             </DialogTitle>
             <DialogDescription className="text-xs text-[var(--grid-text-secondary)]">
@@ -72,8 +72,8 @@ export function CalBookingModal() {
         <div className="relative h-[75vh] max-h-[680px] min-h-[480px] w-full bg-[var(--grid-surface)]">
           {!loaded && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-              <div className="h-6 w-6 animate-spin border-2 border-[var(--grid-border-color)] border-t-[var(--grid-text-primary)]" />
-              <p className="text-xs text-[var(--grid-text-secondary)]">
+              <div className="h-5 w-5 rounded-none animate-spin border border-[var(--grid-border-color)] border-t-[var(--grid-text-primary)]" />
+              <p className="text-[11px] uppercase tracking-[0.1em] text-[var(--grid-text-secondary)]">
                 Loading booking calendar...
               </p>
             </div>

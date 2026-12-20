@@ -1,7 +1,10 @@
 {
+  "id": "/",
   "name": "Huzaif Shaikh — Frontend Software Engineer",
   "short_name": "Huzaif Shaikh",
   "description": "Portfolio of Huzaif Shaikh, Frontend Software Engineer based in Mumbai, India, specializing in React, Next.js, and TypeScript.",
+  "lang": "en",
+  "categories": ["portfolio", "technology", "development"],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

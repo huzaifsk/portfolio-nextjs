@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export function Contact() {
   return (
     <section id="contact" className="editorial-screen-rule">
-      <SectionHeading>Get in Touch</SectionHeading>
+      <SectionHeading index="07">Get in Touch</SectionHeading>
 
       <div className="grid grid-cols-1 gap-px bg-[var(--grid-border-color)] md:grid-cols-[1fr_260px]">
         <div className="bg-[var(--grid-surface)] px-5 py-8 sm:px-8">
@@ -31,7 +31,7 @@ export function Contact() {
                 aria-label={`Start a WhatsApp conversation with ${personalData.name}`}
                 className={cn(
                   buttonVariants({}),
-                  "inline-flex items-center gap-2 text-sm"
+                  "inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em]"
                 )}
               >
                 <WhatsAppIcon aria-hidden="true" className="h-4 w-4" />

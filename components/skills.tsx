@@ -87,7 +87,7 @@ const STACK_CATEGORIES: SkillCategory[] = [
 export function Skills() {
   return (
     <section id="skills" className="editorial-screen-rule">
-      <SectionHeading>Stack</SectionHeading>
+      <SectionHeading index="02">Stack</SectionHeading>
 
       <div className="divide-y divide-[var(--grid-border-color)]">
         {STACK_CATEGORIES.map((category) => (
@@ -100,7 +100,7 @@ export function Skills() {
                 <span className="font-mono text-xs tabular-nums text-[var(--grid-text-secondary)]">
                   {category.index}
                 </span>
-                <h3 className="text-sm font-medium text-[var(--grid-text-primary)]">
+                <h3 className="text-xs uppercase tracking-[0.1em] font-medium text-[var(--grid-text-primary)]">
                   {category.title}
                 </h3>
               </div>

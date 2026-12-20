@@ -19,7 +19,7 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-zinc-200/50 bg-white/80 backdrop-blur-md dark:border-zinc-800/50 dark:bg-zinc-950/80">
+    <nav className="sticky top-0 z-50 border-b border-[var(--grid-border-color)] bg-[var(--grid-surface)] font-mono">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo/Name */}
@@ -47,7 +47,7 @@ export function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              className="flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="flex h-9 w-9 items-center justify-center rounded-none border border-[var(--grid-border-color)] transition-colors hover:border-[var(--grid-border-strong)] hover:bg-[var(--grid-surface-elevated)]"
               aria-label="Toggle theme"
             >
               {hydrated && resolvedTheme === "dark" ? (

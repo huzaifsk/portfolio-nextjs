@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 import { useHydrated } from "@/components/use-hydrated";
 import { SocialIcon } from "@/components/social-icons";
+import { MantaToggle } from "@/components/MantaToggle";
 import { socialLinks } from "@/data/site";
 import { personalData } from "@/data/personal";
 
@@ -47,7 +48,7 @@ export function DockNavigation() {
                       aria-label={item.label}
                       className={cn(
                         buttonVariants({ variant: "ghost", size: "icon" }),
-                        "size-12 sm:size-12 rounded-full"
+                        "size-12 sm:size-12 rounded-none"
                       )}
                     >
                       <item.icon className="size-[1.125rem] sm:size-4" />
@@ -58,7 +59,7 @@ export function DockNavigation() {
                       aria-label={item.label}
                       className={cn(
                         buttonVariants({ variant: "ghost", size: "icon" }),
-                        "size-12 sm:size-12 rounded-full"
+                        "size-12 sm:size-12 rounded-none"
                       )}
                     >
                       <item.icon className="size-[1.125rem] sm:size-4" />
@@ -83,7 +84,7 @@ export function DockNavigation() {
                   aria-label="Toggle Theme"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-12 sm:size-12 rounded-full"
+                    "size-12 sm:size-12 rounded-none"
                   )}
                 >
                   {hydrated && resolvedTheme === "dark" ? <Sun className="size-[1.125rem] sm:size-4" /> : <Moon className="size-[1.125rem] sm:size-4" />}
@@ -93,6 +94,11 @@ export function DockNavigation() {
                 <p>Toggle Theme</p>
               </TooltipContent>
             </Tooltip>
+          </DockIcon>
+
+          {/* ASCII Manta Toggle */}
+          <DockIcon>
+            <MantaToggle />
           </DockIcon>
 
           <Separator orientation="vertical" className="h-full" />
@@ -109,7 +115,7 @@ export function DockNavigation() {
                     aria-label={`${personalData.name} on ${item.label}`}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
-                      "size-12 sm:size-12 rounded-full"
+                      "size-12 sm:size-12 rounded-none"
                     )}
                   >
                     {"kind" in item ? (

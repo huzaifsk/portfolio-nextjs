@@ -42,16 +42,16 @@ export function ExperienceItem({
     >
       <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-semibold tracking-tight text-[var(--grid-text-primary)]">
+          <h3 className="text-sm font-medium uppercase tracking-[0.06em] text-[var(--grid-text-primary)]">
             {experience.company}
           </h3>
-          <p className="mt-0.5 text-sm text-[var(--grid-text-secondary)]">
+          <p className="mt-1 text-xs text-[var(--grid-text-secondary)]">
             {experience.role}
           </p>
         </div>
 
         <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end sm:gap-1.5">
-          <span className="flex items-center gap-1.5 text-xs tabular-nums text-[var(--grid-text-secondary)] sm:text-sm">
+          <span className="flex items-center gap-1.5 text-xs uppercase tabular-nums tracking-wider text-[var(--grid-text-secondary)]">
             {experience.period}
             {experience.endDate === null && <LiveDot />}
           </span>
@@ -66,10 +66,10 @@ export function ExperienceItem({
                 ? `Hide details for ${experience.role} at ${experience.company}`
                 : `Show details for ${experience.role} at ${experience.company}`
             }
-            className={`inline-flex size-7 items-center justify-center border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)] ${
+            className={`inline-flex size-7 items-center justify-center rounded-none border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)] ${
               open
-                ? "border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] text-[var(--grid-text-primary)]"
-                : "border-[var(--grid-border-color)] bg-transparent text-[var(--grid-text-secondary)] hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)]"
+                ? "border-[var(--grid-border-strong)] bg-[var(--grid-surface-elevated)] text-[var(--grid-text-primary)]"
+                : "border-[var(--grid-border-color)] bg-transparent text-[var(--grid-text-secondary)] hover:border-[var(--grid-border-strong)] hover:bg-[var(--grid-surface-elevated)] hover:text-[var(--grid-text-primary)]"
             }`}
           >
             <SeparatorHorizontal aria-hidden="true" className="h-3.5 w-3.5" />
@@ -77,7 +77,7 @@ export function ExperienceItem({
         </div>
       </div>
 
-      <p className="max-w-[65ch] text-sm font-medium leading-relaxed text-[var(--grid-text-primary)]">
+      <p className="max-w-[65ch] text-sm font-normal leading-relaxed text-[var(--grid-text-primary)]">
         {experience.summary}
       </p>
 
