@@ -148,6 +148,14 @@ export function PageWrapper({ children }: { children: ReactNode }) {
                     </a>
                   </li>
                   <li>
+                    <a
+                      href="/llms.txt"
+                      className="transition-colors hover:text-[var(--grid-text-primary)]"
+                    >
+                      llms.txt
+                    </a>
+                  </li>
+                  <li>
                     <Link href="/#contact" className="transition-colors hover:text-[var(--grid-text-primary)]">
                       Contact
                     </Link>

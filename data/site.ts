@@ -94,6 +94,7 @@ export const defaultMetadata: Metadata = {
     canonical: "/",
     types: {
       "application/rss+xml": `${siteConfig.url}/feed.xml`,
+      "text/plain": `${siteConfig.url}/llms.txt`,
     },
   },
   /*

@@ -102,6 +102,9 @@ export default async function BlogPostPage({
   const canonicalUrl = `${siteConfig.url}/blog/${post.slug}`;
   const imageUrl = `${siteConfig.url}${post.ogImage ?? siteConfig.ogImage}`;
   const modifiedDate = post.updated ?? post.date;
+  const wordCount = post.content.trim().split(/\s+/).filter(Boolean).length;
+  const minutesMatch = post.readingTime.match(/(\d+)/);
+  const readingMinutes = minutesMatch ? Number(minutesMatch[1]) : 1;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -115,8 +118,12 @@ export default async function BlogPostPage({
         dateModified: modifiedDate,
         url: canonicalUrl,
         mainEntityOfPage: canonicalUrl,
+        isPartOf: { "@id": `${siteConfig.url}/blog/#blog` },
         image: imageUrl,
         inLanguage: "en-US",
+        wordCount,
+        timeRequired: `PT${readingMinutes}M`,
+        ...(post.tags[0] ? { articleSection: post.tags[0] } : {}),
         keywords: post.tags.join(", "),
         author: {
           "@type": "Person",

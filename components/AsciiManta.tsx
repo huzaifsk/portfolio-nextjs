@@ -13,28 +13,37 @@ import {
  *   #9E9E9E, and #BBBBBB (inverted pure grayscale in light mode).
  * - Monospace upright screen-space glyph grid.
  * - Flat rendering only: zero shadows, zero glows, zero gradients, zero blur.
- * - Ambient looping wing undulation & serene cursor-guided gliding.
+ * - Ambient looping wing undulation & gutter-aware cursor-guided gliding.
+ * - Non-destructive compositing (`screen` dark / `multiply` light) + per-cell
+ *   dimming inside `#main-content` so body text stays crisp and readable.
  */
 export const MANTA_CONFIG = {
-  cellW: 5,
-  cellH: 7,
-  font: '700 8px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
-  desktopRadius: 138,
-  mobileRadius: 102,
-  cruiseSpeed: 54,
-  followSpeed: 118,
+  desktopCellW: 5,
+  desktopCellH: 7,
+  desktopFont:
+    '700 8px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+  mobileCellW: 5,
+  mobileCellH: 6,
+  mobileFont:
+    '700 7px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+  desktopRadius: 120,
+  mobileRadius: 62,
+  desktopMaxWakeParticles: 300,
+  mobileMaxWakeParticles: 110,
+  cruiseSpeed: 50,
+  followSpeed: 112,
   turnRate: 2.35,
-  maxWakeParticles: 340,
   maxHistoryPoints: 28,
   wingCycleRadPerSec: 1.45,
   rippleCooldownMs: 140,
+  minGutterWidth: 110,
 } as const;
 
 const GLYPH_RAMP = " .,:;-=+*xX#";
 const WAKE_GLYPHS = [".", ".", ".", ":", ":", "-", "+", "x"] as const;
 const RIPPLE_GLYPHS = [".", ":", "+", "x"] as const;
 
-/** Strictly neutral grayscale tones — zero hue accents, zero shadows/glows. */
+/** Crisp monochrome ramp for open gutters (zero hue accents). */
 const SHADES_DARK = [
   "#2E2E2E",
   "#474747",
@@ -43,6 +52,17 @@ const SHADES_DARK = [
   "#9E9E9E",
   "#BBBBBB",
   "#DEDEDE",
+] as const;
+
+/** Quiet monochrome ramp when crossing over `#main-content` text (with `screen` blend). */
+const SHADES_DARK_SOFT = [
+  "#222222",
+  "#2B2B2B",
+  "#343434",
+  "#3E3E3E",
+  "#484848",
+  "#545454",
+  "#606060",
 ] as const;
 
 const SHADES_LIGHT = [
@@ -55,6 +75,17 @@ const SHADES_LIGHT = [
   "#111111",
 ] as const;
 
+/** Quiet monochrome ramp when crossing over `#main-content` text (with `multiply` blend). */
+const SHADES_LIGHT_SOFT = [
+  "#EBEBEB",
+  "#E0E0E0",
+  "#D5D5D5",
+  "#C8C8C8",
+  "#BBBBBB",
+  "#ADADAD",
+  "#9E9E9E",
+] as const;
+
 interface WakeParticle {
   x: number;
   y: number;
@@ -64,6 +95,7 @@ interface WakeParticle {
   life: number;
   glyph: string;
   shadeBase: number;
+  isRipple?: boolean;
 }
 
 interface PathSample {
@@ -117,6 +149,15 @@ function readViewport(): { width: number; height: number } {
   };
 }
 
+function readMainBounds(viewportW: number): { left: number; right: number } {
+  const main = document.getElementById("main-content");
+  if (!main) {
+    return { left: 0, right: viewportW };
+  }
+  const rect = main.getBoundingClientRect();
+  return { left: rect.left, right: rect.right };
+}
+
 /**
  * Evaluates a single local point `(u, v)` against the procedural 2.5D
  * Mobula birostris surface:
@@ -141,7 +182,9 @@ function evalMantaSurface(
   const uAdj = u + 0.065 * wingFlex * Math.pow(av, 1.45);
 
   let lead =
-    0.29 - 0.82 * Math.pow(av, 1.38) + 0.14 * Math.sin(Math.min(1, av) * Math.PI * 0.85);
+    0.29 -
+    0.82 * Math.pow(av, 1.38) +
+    0.14 * Math.sin(Math.min(1, av) * Math.PI * 0.85);
   let trail =
     -0.34 -
     0.22 * Math.pow(av, 1.65) +
@@ -244,8 +287,14 @@ function evalMantaSurface(
 
 /**
  * Floating ambient ASCII Manta Ray (`Mobula birostris`) rendered onto an
- * upright screen-space monospace glyph field. Optimized with dirty-rect clears,
- * integer stipple hashing, shade-bucketed wake draws, and cached theme observer.
+ * upright screen-space monospace glyph field.
+ *
+ * Readability safeguards:
+ * - On wide viewports, steers into the left/right margins beside `#main-content`
+ *   instead of parking over body copy.
+ * - Uses non-destructive `screen` (dark) / `multiply` (light) blending plus a
+ *   subdued per-cell palette inside `#main-content` so text never loses contrast.
+ * - Scales down significantly on mobile (`< 640px`) with a tighter glyph cell.
  */
 export function AsciiManta() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -263,47 +312,113 @@ export function AsciiManta() {
     let disposed = false;
     let viewportW = 1;
     let viewportH = 1;
+    let mainLeft = 0;
+    let mainRight = 1;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let prefersReducedMotion = mediaQuery.matches;
 
-    const getRadius = () =>
-      viewportW < 640 ? MANTA_CONFIG.mobileRadius : MANTA_CONFIG.desktopRadius;
+    const isMobile = () => viewportW < 640;
 
-    const getShades = () => (isDark ? SHADES_DARK : SHADES_LIGHT);
+    const getCellMetrics = () =>
+      isMobile()
+        ? {
+            cellW: MANTA_CONFIG.mobileCellW,
+            cellH: MANTA_CONFIG.mobileCellH,
+            font: MANTA_CONFIG.mobileFont,
+            maxWake: MANTA_CONFIG.mobileMaxWakeParticles,
+          }
+        : {
+            cellW: MANTA_CONFIG.desktopCellW,
+            cellH: MANTA_CONFIG.desktopCellH,
+            font: MANTA_CONFIG.desktopFont,
+            maxWake: MANTA_CONFIG.desktopMaxWakeParticles,
+          };
+
+    const getGutters = () => {
+      const leftW = Math.max(0, mainLeft);
+      const rightW = Math.max(0, viewportW - mainRight);
+      const hasGutters =
+        leftW >= MANTA_CONFIG.minGutterWidth &&
+        rightW >= MANTA_CONFIG.minGutterWidth;
+      return { leftW, rightW, hasGutters };
+    };
+
+    const getRadius = () => {
+      if (isMobile()) return MANTA_CONFIG.mobileRadius;
+      const { leftW, rightW, hasGutters } = getGutters();
+      if (hasGutters) {
+        const gutter = Math.min(leftW, rightW);
+        return clamp(Math.round(gutter * 0.44), 76, MANTA_CONFIG.desktopRadius);
+      }
+      return clamp(Math.round(viewportW * 0.1), 72, 96);
+    };
+
+    const getShades = () =>
+      isDark
+        ? { crisp: SHADES_DARK, soft: SHADES_DARK_SOFT }
+        : { crisp: SHADES_LIGHT, soft: SHADES_LIGHT_SOFT };
+
+    const applyBlendMode = () => {
+      canvas.style.mixBlendMode = isDark ? "screen" : "multiply";
+    };
 
     const applyFontState = () => {
-      ctx.font = MANTA_CONFIG.font;
+      const { font } = getCellMetrics();
+      ctx.font = font;
       ctx.textBaseline = "top";
       ctx.textAlign = "left";
     };
 
-    const resizeCanvas = () => {
+    const updateMainBounds = () => {
+      const bounds = readMainBounds(viewportW);
+      mainLeft = bounds.left;
+      mainRight = bounds.right;
+    };
+
+    let prevDirty: DirtyRect | null = null;
+
+    const resizeCanvas = (force = false) => {
       const size = readViewport();
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Skip tiny iOS Safari URL-bar jitter during scrolling to avoid canvas flicker.
+      if (
+        !force &&
+        nextDpr === dpr &&
+        Math.abs(size.width - viewportW) < 2 &&
+        Math.abs(size.height - viewportH) < 24
+      ) {
+        return;
+      }
+
       viewportW = size.width;
       viewportH = size.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = nextDpr;
 
       canvas.width = Math.max(1, Math.round(viewportW * dpr));
       canvas.height = Math.max(1, Math.round(viewportH * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       applyFontState();
+      applyBlendMode();
+      updateMainBounds();
       prevDirty = null;
     };
 
-    let prevDirty: DirtyRect | null = null;
-    resizeCanvas();
+    resizeCanvas(true);
 
-    let x = viewportW * 0.68;
-    let y = viewportH * 0.56;
-    let heading = -0.35;
+    const initGutters = getGutters();
+    let x = initGutters.hasGutters
+      ? mainRight + initGutters.rightW * 0.5
+      : viewportW * 0.78;
+    let y = initGutters.hasGutters ? viewportH * 0.52 : viewportH * 0.78;
+    let heading = -Math.PI * 0.55;
     let bankAngle = 0;
     let smoothedOmega = 0;
     let speed = MANTA_CONFIG.cruiseSpeed;
 
-    let cursorX = viewportW * 0.62;
-    let cursorY = viewportH * 0.48;
+    let cursorX = x;
+    let cursorY = y;
     let hasCursor = false;
     let cursorIdleSec = 99;
     let timeSec = 0;
@@ -311,8 +426,10 @@ export function AsciiManta() {
     let lastRippleMs = 0;
 
     const wake: WakeParticle[] = [];
+    // Bucket indices 0..6 = crisp gutter shades, 7..13 = softened content shades.
+    const bucketCount = SHADES_DARK.length * 2;
     const wakeBuckets: { glyph: string; gx: number; gy: number }[][] = Array.from(
-      { length: SHADES_DARK.length },
+      { length: bucketCount },
       () => []
     );
     const history: PathSample[] = [];
@@ -326,12 +443,14 @@ export function AsciiManta() {
       vy: number,
       life: number,
       glyph: string,
-      shadeBase: number
+      shadeBase: number,
+      isRipple = false
     ) => {
-      if (wake.length >= MANTA_CONFIG.maxWakeParticles) {
-        wake.shift();
+      const { maxWake } = getCellMetrics();
+      if (wake.length >= maxWake) {
+        wake.splice(0, wake.length - maxWake + 1);
       }
-      wake.push({ x: px, y: py, vx, vy, age: 0, life, glyph, shadeBase });
+      wake.push({ x: px, y: py, vx, vy, age: 0, life, glyph, shadeBase, isRipple });
     };
 
     const drawMantaGrid = (
@@ -342,10 +461,10 @@ export function AsciiManta() {
       t: number,
       tailBend: number,
       radius: number,
-      shades: readonly string[],
+      shades: { crisp: readonly string[]; soft: readonly string[] },
       bounds: DirtyRect
     ) => {
-      const { cellW, cellH } = MANTA_CONFIG;
+      const { cellW, cellH } = getCellMetrics();
       const cosH = Math.cos(ang);
       const sinH = Math.sin(ang);
 
@@ -379,16 +498,19 @@ export function AsciiManta() {
           const res = evalMantaSurface(u, v, t, bank, tailBend);
           if (!res) continue;
 
+          const overContent = px >= mainLeft && px <= mainRight;
           const dither = cellHash(col, row);
-          if (res.density < 0.96 && dither > res.density) continue;
+          const densityLimit = overContent ? res.density * (isMobile() ? 0.88 : 0.72) : res.density;
+          if (densityLimit < 0.96 && dither > densityLimit) continue;
 
           const val = clamp(res.lum + (dither - 0.5) * 0.08, 0, 1);
           const ch = GLYPH_RAMP[Math.floor(val * (GLYPH_RAMP.length - 1))];
           if (ch === " ") continue;
 
+          const activeRamp = overContent ? shades.soft : shades.crisp;
           const shade =
-            shades[
-              Math.min(shades.length - 1, Math.floor(val * shades.length))
+            activeRamp[
+              Math.min(activeRamp.length - 1, Math.floor(val * activeRamp.length))
             ];
           if (shade !== lastShade) {
             ctx.fillStyle = shade;
@@ -405,8 +527,11 @@ export function AsciiManta() {
       if (!userEnabled) return;
       const shades = getShades();
       const radius = getRadius();
-      const sx = Math.max(radius, viewportW - radius * 1.15);
-      const sy = Math.max(radius, viewportH - radius * 1.35);
+      const { rightW, hasGutters } = getGutters();
+      const sx = hasGutters
+        ? mainRight + rightW * 0.5
+        : Math.max(radius, viewportW - radius * 1.15);
+      const sy = Math.max(radius, viewportH - radius * 1.4);
       const bounds: DirtyRect = {
         x0: viewportW,
         y0: viewportH,
@@ -414,7 +539,7 @@ export function AsciiManta() {
         y1: 0,
       };
       applyFontState();
-      drawMantaGrid(sx, sy, -0.18, 0.1, 1.1, 0, radius, shades, bounds);
+      drawMantaGrid(sx, sy, -0.22, 0.1, 1.1, 0, radius, shades, bounds);
     };
 
     const renderFrame = (timestamp: number) => {
@@ -431,37 +556,85 @@ export function AsciiManta() {
       cursorIdleSec += dt;
 
       const radius = getRadius();
+      const { leftW, rightW, hasGutters } = getGutters();
 
+      // Gutter-aware steering: on wide viewports keep the manta gliding cleanly
+      // beside `#main-content` rather than parking on top of reading text.
       let targetX: number;
       let targetY: number;
       let desiredSpeed: number;
 
-      if (hasCursor && cursorIdleSec < 4.5) {
-        const orbitAng = timeSec * 0.65;
-        targetX = cursorX + Math.cos(orbitAng) * 58;
-        targetY = cursorY + Math.sin(orbitAng) * 34;
+      if (hasGutters) {
+        const useLeft = hasCursor
+          ? cursorX < viewportW * 0.5
+          : Math.sin(timeSec * 0.09) < 0;
+        const gutterCx = useLeft
+          ? leftW * 0.5
+          : mainRight + rightW * 0.5;
+        const baseY =
+          hasCursor && cursorIdleSec < 5
+            ? clamp(cursorY, 110, Math.max(110, viewportH - 130))
+            : viewportH * 0.5 + Math.sin(timeSec * 0.28) * (viewportH * 0.28);
+
+        targetX = gutterCx + Math.sin(timeSec * 0.52) * Math.min(28, (useLeft ? leftW : rightW) * 0.14);
+        targetY = clamp(
+          baseY + Math.cos(timeSec * 0.42) * 34,
+          90,
+          Math.max(90, viewportH - 120)
+        );
         const dist = Math.hypot(targetX - x, targetY - y);
         desiredSpeed = clamp(
-          MANTA_CONFIG.cruiseSpeed + dist * 0.42,
+          MANTA_CONFIG.cruiseSpeed + dist * 0.34,
           MANTA_CONFIG.cruiseSpeed,
           MANTA_CONFIG.followSpeed
         );
+      } else if (isMobile()) {
+        // Mobile: stay compact, respond gently to recent taps, and keep clear of the bottom dock.
+        const padX = Math.max(66, radius * 1.05);
+        const maxBottomY = Math.max(140, viewportH - 148);
+        if (hasCursor && cursorIdleSec < 4.5) {
+          targetX = clamp(
+            cursorX + Math.cos(timeSec * 0.7) * 28,
+            padX,
+            Math.max(padX, viewportW - padX)
+          );
+          targetY = clamp(
+            cursorY + Math.sin(timeSec * 0.7) * 20,
+            110,
+            maxBottomY
+          );
+          desiredSpeed = clamp(
+            MANTA_CONFIG.cruiseSpeed + Math.hypot(targetX - x, targetY - y) * 0.35,
+            MANTA_CONFIG.cruiseSpeed * 0.82,
+            MANTA_CONFIG.followSpeed * 0.82
+          );
+        } else {
+          targetX = clamp(
+            viewportW * 0.5 + Math.sin(timeSec * 0.26) * (viewportW * 0.34),
+            padX,
+            Math.max(padX, viewportW - padX)
+          );
+          targetY = clamp(
+            viewportH * 0.7 + Math.sin(timeSec * 0.52 + 0.6) * (viewportH * 0.1),
+            110,
+            maxBottomY
+          );
+          desiredSpeed = MANTA_CONFIG.cruiseSpeed * 0.78;
+        }
       } else {
-        const baseCx = hasCursor ? cursorX : viewportW * 0.52;
-        const baseCy = hasCursor ? cursorY : viewportH * 0.5;
-        const spanX = Math.min(viewportW * 0.34, 340);
-        const spanY = Math.min(viewportH * 0.24, 210);
+        // Narrow desktop / tablet: orbit near edges to minimize text overlap.
         targetX = clamp(
-          baseCx + Math.sin(timeSec * 0.24) * spanX,
-          90,
-          Math.max(90, viewportW - 90)
+          viewportW * 0.5 + Math.sin(timeSec * 0.24) * (viewportW * 0.42),
+          72,
+          Math.max(72, viewportW - 72)
         );
         targetY = clamp(
-          baseCy + Math.sin(timeSec * 0.48 + 0.8) * spanY,
+          (hasCursor && cursorIdleSec < 4.5 ? cursorY : viewportH * 0.5) +
+            Math.sin(timeSec * 0.44 + 0.7) * (viewportH * 0.22),
           90,
-          Math.max(90, viewportH - 90)
+          Math.max(90, viewportH - 120)
         );
-        desiredSpeed = MANTA_CONFIG.cruiseSpeed;
+        desiredSpeed = MANTA_CONFIG.cruiseSpeed * 0.9;
       }
 
       const dxT = targetX - x;
@@ -496,7 +669,8 @@ export function AsciiManta() {
         tailBend = clamp(normalizeAngle(heading - old.heading) * 0.65, -0.55, 0.55);
       }
 
-      spawnAccum += dt * (speed * 0.42);
+      const spawnRate = isMobile() ? 0.2 : 0.4;
+      spawnAccum += dt * (speed * spawnRate);
       const cosH = Math.cos(heading);
       const sinH = Math.sin(heading);
       while (spawnAccum >= 1) {
@@ -514,16 +688,15 @@ export function AsciiManta() {
           wy,
           -cosH * (10 + Math.random() * 14) + (Math.random() - 0.5) * 12,
           -sinH * (10 + Math.random() * 14) + (Math.random() - 0.5) * 12,
-          1.4 + Math.random() * 1.6,
+          1.2 + Math.random() * 1.4,
           glyph,
           0.35 + (1 - av) * 0.45
         );
       }
 
       const shades = getShades();
-      const { cellW, cellH } = MANTA_CONFIG;
+      const { cellW, cellH } = getCellMetrics();
 
-      // Clear only previous frame's dirty rectangle to minimize GPU overdraw.
       if (prevDirty) {
         const cx0 = Math.max(0, Math.floor(prevDirty.x0));
         const cy0 = Math.max(0, Math.floor(prevDirty.y0));
@@ -543,7 +716,6 @@ export function AsciiManta() {
         y1: 0,
       };
 
-      // 1. Bucket wake particles by shade to minimize fillStyle state changes.
       for (const bucket of wakeBuckets) bucket.length = 0;
 
       for (let i = wake.length - 1; i >= 0; i -= 1) {
@@ -563,36 +735,50 @@ export function AsciiManta() {
         const intensity = fade * p.shadeBase;
         if (intensity < 0.06) continue;
 
-        const shadeIdx = Math.min(
-          shades.length - 2,
-          Math.max(0, Math.floor(intensity * (shades.length - 1)))
-        );
         const gx = Math.round(p.x / cellW) * cellW;
         const gy = Math.round(p.y / cellH) * cellH;
+        // Click ripples always render at full crisp contrast across the whole portfolio.
+        const overContent = !p.isRipple && gx >= mainLeft && gx <= mainRight;
+        const shadeIdx = Math.min(
+          shades.crisp.length - 2,
+          Math.max(0, Math.floor(intensity * (shades.crisp.length - 1)))
+        );
+
         nextDirty.x0 = Math.min(nextDirty.x0, gx - 2);
         nextDirty.y0 = Math.min(nextDirty.y0, gy - 2);
         nextDirty.x1 = Math.max(nextDirty.x1, gx + cellW + 4);
         nextDirty.y1 = Math.max(nextDirty.y1, gy + cellH + 4);
 
-        wakeBuckets[shadeIdx].push({
+        const bucketOffset = overContent ? shades.crisp.length : 0;
+        wakeBuckets[bucketOffset + shadeIdx].push({
           glyph: fade < 0.3 ? "." : p.glyph,
           gx,
           gy,
         });
       }
 
+      const len = shades.crisp.length;
       for (let s = 0; s < wakeBuckets.length; s += 1) {
         const bucket = wakeBuckets[s];
         if (bucket.length === 0) continue;
-        ctx.fillStyle = shades[s];
+        ctx.fillStyle = s >= len ? shades.soft[s - len] : shades.crisp[s];
         for (let i = 0; i < bucket.length; i += 1) {
           const item = bucket[i];
           ctx.fillText(item.glyph, item.gx, item.gy);
         }
       }
 
-      // 2. Main procedural ASCII Mobula birostris glyph field
-      drawMantaGrid(x, y, heading, bankAngle, timeSec, tailBend, radius, shades, nextDirty);
+      drawMantaGrid(
+        x,
+        y,
+        heading,
+        bankAngle,
+        timeSec,
+        tailBend,
+        radius,
+        shades,
+        nextDirty
+      );
       prevDirty = nextDirty.x1 > nextDirty.x0 ? nextDirty : null;
 
       rafId = window.requestAnimationFrame(renderFrame);
@@ -639,6 +825,7 @@ export function AsciiManta() {
 
     const themeObserver = new MutationObserver(() => {
       isDark = document.documentElement.classList.contains("dark");
+      applyBlendMode();
       if (prefersReducedMotion && userEnabled) {
         drawStaticReducedMotion();
       }
@@ -678,7 +865,8 @@ export function AsciiManta() {
           Math.sin(a) * spd,
           0.7 + Math.random() * 0.45,
           RIPPLE_GLYPHS[i % RIPPLE_GLYPHS.length],
-          0.78
+          0.78,
+          true
         );
       }
     };

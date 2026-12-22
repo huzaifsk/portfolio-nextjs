@@ -47,6 +47,25 @@ export default function Home() {
           "@type": "Organization",
           name: "The Branding Club",
         },
+        hasOccupation: {
+          "@type": "Occupation",
+          name: personalData.role,
+          occupationLocation: {
+            "@type": "City",
+            name: "Mumbai",
+          },
+          skills:
+            "React.js, Next.js, TypeScript, JavaScript, Redux Toolkit, TanStack Query, Tailwind CSS, Core Web Vitals, WCAG 2.1 AA, Design Systems, Technical SEO",
+        },
+        hasCredential: education.map((edu) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: `${edu.degree} in ${edu.field}`,
+          credentialCategory: "degree",
+          recognizedBy: {
+            "@type": "CollegeOrUniversity",
+            name: edu.institution,
+          },
+        })),
         alumniOf: education.map((edu) => ({
           "@type": "CollegeOrUniversity",
           name: edu.institution,
@@ -57,16 +76,22 @@ export default function Home() {
           "TypeScript",
           "JavaScript",
           "Redux Toolkit",
+          "Context API",
           "TanStack Query",
           "Tailwind CSS",
           "Radix UI",
+          "Design Systems",
           "Node.js",
           "Express.js",
           "MongoDB",
+          "REST APIs",
+          "Internationalization (i18n)",
           "Web Performance",
           "Core Web Vitals",
           "Web Accessibility (WCAG 2.1 AA)",
           "Technical SEO",
+          "AI-Assisted Engineering",
+          "Model Context Protocol (MCP)",
         ],
         sameAs: [
           personalData.social.github,
@@ -96,7 +121,7 @@ export default function Home() {
         mainEntity: { "@id": personId },
         about: { "@id": personId },
         inLanguage: "en-US",
-        dateModified: "2026-12-21",
+        dateModified: "2026-12-22",
       },
       {
         "@type": "ItemList",
@@ -106,12 +131,20 @@ export default function Home() {
           "@type": "ListItem",
           position: index + 1,
           item: {
-            "@type": "CreativeWork",
+            "@type": project.github
+              ? ["SoftwareSourceCode", "CreativeWork"]
+              : "CreativeWork",
             name: project.title,
             description: project.description,
             abstract: project.summary,
             url: project.link ?? project.github ?? siteConfig.url,
-            ...(project.github ? { sameAs: project.github } : {}),
+            ...(project.github
+              ? {
+                  sameAs: project.github,
+                  codeRepository: project.github,
+                  programmingLanguage: "TypeScript",
+                }
+              : {}),
             dateCreated: project.year,
             keywords: project.tags.join(", "),
             creator: { "@id": personId },
