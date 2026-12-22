@@ -24,14 +24,14 @@ export function Hero() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-start">
           <div className="space-y-6">
             <div className="flex items-center gap-4">
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-none border border-[var(--grid-border-color)] bg-[var(--grid-surface-elevated)] sm:h-14 sm:w-14">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden sm:h-14 sm:w-14">
                 <Image
                   src="/profile.png"
                   alt={`${personalData.name} portrait`}
                   width={56}
                   height={56}
                   priority
-                  className="h-full w-full object-cover grayscale contrast-110"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="min-w-0 space-y-1">

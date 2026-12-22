@@ -1,5 +1,6 @@
 import { education } from "@/data/education";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { TechBadge } from "@/components/ui/tech-badge";
 import { TimelineEntry } from "@/components/ui/timeline-entry";
 
 const getEducationLogo = (institution: string) => {
@@ -23,30 +24,40 @@ export function Education() {
             logoSrc={getEducationLogo(edu.institution)}
             logoAlt={`${edu.institution} logo`}
             delay={index * 0.06}
-            elbowHeightClass="h-[11px]"
-            bodyClassName="pb-5"
+            elbowHeightClass="h-3"
+            bodyClassName="pb-4"
             footer={
-              edu.description ? (
-                <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--grid-text-secondary)]">
-                  {edu.description}
-                </p>
+              edu.tags && edu.tags.length > 0 ? (
+                <ul className="flex flex-wrap gap-1.5">
+                  {edu.tags.map((tag) => (
+                    <li key={tag} className="inline-flex">
+                      <TechBadge label={tag} size="sm" />
+                    </li>
+                  ))}
+                </ul>
               ) : undefined
             }
           >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div className="min-w-0 flex-1">
-                <h3 className="text-sm font-medium uppercase tracking-[0.06em] text-[var(--grid-text-primary)]">
+                <h3 className="font-mono text-sm font-medium uppercase tracking-[0.06em] text-[var(--grid-text-primary)]">
                   {edu.institution}
                 </h3>
-                <p className="mt-1 text-xs text-[var(--grid-text-secondary)]">
+                <p className="mt-1 font-mono text-xs text-[var(--grid-text-secondary)]">
                   {edu.degree}, {edu.field}
                 </p>
               </div>
 
-              <span className="shrink-0 text-xs uppercase tabular-nums tracking-wider text-[var(--grid-text-secondary)]">
+              <span className="shrink-0 font-mono text-xs uppercase tabular-nums tracking-wider text-[var(--grid-text-secondary)]">
                 {edu.period}
               </span>
             </div>
+
+            {edu.description && (
+              <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--grid-text-secondary)]">
+                {edu.description}
+              </p>
+            )}
           </TimelineEntry>
         ))}
       </div>

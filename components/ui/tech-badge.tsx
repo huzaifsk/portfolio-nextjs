@@ -64,7 +64,7 @@ function TechBadgeIcon({
       height={14}
       loading="lazy"
       aria-hidden="true"
-      className="h-3.5 w-3.5 shrink-0 object-contain grayscale opacity-80 transition-opacity duration-150 group-hover:opacity-100"
+      className="h-3.5 w-3.5 shrink-0 object-contain opacity-90 transition-opacity duration-150 group-hover:opacity-100"
     />
   );
 }

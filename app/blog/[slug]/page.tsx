@@ -258,7 +258,7 @@ export default async function BlogPostPage({
           </nav>
         )}
 
-        <div className="prose prose-zinc dark:prose-invert max-w-none px-5 py-8 sm:px-8 sm:py-10 prose-headings:scroll-mt-14 prose-headings:font-medium prose-headings:tracking-tight prose-a:underline-offset-4 prose-img:rounded-none prose-img:grayscale">
+        <div className="prose prose-zinc dark:prose-invert max-w-none px-5 py-8 sm:px-8 sm:py-10 prose-headings:scroll-mt-14 prose-headings:font-medium prose-headings:tracking-tight prose-a:underline-offset-4 prose-img:rounded-none">
           {renderedContent}
         </div>
 

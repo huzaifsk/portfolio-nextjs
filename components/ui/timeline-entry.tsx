@@ -40,7 +40,7 @@ export function TimelineEntry({
               alt={logoAlt}
               width={48}
               height={48}
-              className="h-full w-full object-contain grayscale contrast-110"
+              className="h-full w-full object-contain"
               loading="lazy"
             />
           </div>

@@ -71,6 +71,9 @@ export function GET() {
     ...education.flatMap((edu) => [
       `### ${edu.degree}, ${edu.field} — ${edu.institution} (${edu.period})`,
       ...(edu.description ? ["", edu.description] : []),
+      ...(edu.tags && edu.tags.length > 0
+        ? ["", `Areas: ${edu.tags.join(", ")}`]
+        : []),
       "",
     ]),
     "## Articles",

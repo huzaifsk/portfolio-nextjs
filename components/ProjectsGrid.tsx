@@ -104,7 +104,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     height={750}
                     sizes="(min-width: 1024px) 60vw, 100vw"
                     loading="lazy"
-                    className="h-full w-full object-cover object-top grayscale opacity-90 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none"
+                    className="h-full w-full object-cover object-top opacity-95 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none"
                   />
                 )}
               </Link>
