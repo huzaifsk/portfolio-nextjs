@@ -13,7 +13,7 @@
   --color-grid-elevated: var(--grid-surface-elevated);
   --color-grid-primary: var(--grid-text-primary);
   --color-grid-secondary: var(--grid-text-secondary);
-  --font-sans: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -137,26 +137,26 @@
   --sidebar-ring: #9e9e9e;
 }
 
-/* Typography Scale - Monospace Editorial */
+/* Typography Scale - Geist Mono headings/labels + Geist Sans readable prose */
 .text-heading {
   font-family: var(--font-mono);
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-size: clamp(2.125rem, 5.2vw, 3.625rem);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .text-subheading {
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.4vw, 1.0625rem);
+  line-height: 1.65;
 }
 
 .text-normal {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 /* Editorial flat 1px rule system (zero gradients, zero textures) */
@@ -216,7 +216,7 @@ body {
   overflow-x: clip;
   background-color: var(--grid-surface);
   color: var(--grid-text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 /* Custom flat monochrome scrollbar */
@@ -240,7 +240,7 @@ body {
 
 /* Prose customization */
 .prose {
-  --tw-prose-body: var(--grid-text-secondary);
+  --tw-prose-body: var(--grid-text-primary);
   --tw-prose-headings: var(--grid-text-primary);
   --tw-prose-links: var(--grid-text-primary);
   --tw-prose-bold: var(--grid-text-primary);
@@ -251,7 +251,7 @@ body {
   --tw-prose-hr: var(--grid-border-color);
   --tw-prose-quotes: var(--grid-text-primary);
   --tw-prose-quote-borders: var(--grid-border-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .dark .prose {

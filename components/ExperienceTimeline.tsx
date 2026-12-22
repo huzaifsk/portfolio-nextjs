@@ -16,7 +16,7 @@ const getCompanyLogo = (company: string) => {
 export function ExperienceTimeline() {
   return (
     <section id="experience" className="editorial-screen-rule">
-      <SectionHeading index="03">Experience</SectionHeading>
+      <SectionHeading index="03">Work experience</SectionHeading>
 
       <div className="divide-y divide-[var(--grid-border-color)]">
         {experiences.map((experience, index) => (

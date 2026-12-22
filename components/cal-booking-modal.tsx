@@ -39,7 +39,7 @@ export function CalBookingModal() {
           type="button"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em]"
+            "min-h-[44px] inline-flex items-center gap-2 px-4 text-xs uppercase tracking-[0.08em]"
           )}
         >
           <Calendar aria-hidden="true" className="h-4 w-4" />

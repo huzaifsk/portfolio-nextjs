@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export function Overview() {
   return (
     <section id="about" className="editorial-screen-rule">
-      <SectionHeading index="01">About</SectionHeading>
+      <SectionHeading index="01">About me</SectionHeading>
 
       <div className="grid grid-cols-1 sm:grid-cols-[200px_1fr] md:grid-cols-[220px_1fr]">
         <div className="border-b border-[var(--grid-border-color)] px-5 py-4 sm:border-b-0 sm:border-r sm:px-8 sm:py-8">

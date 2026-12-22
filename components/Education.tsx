@@ -14,7 +14,7 @@ const getEducationLogo = (institution: string) => {
 export function Education() {
   return (
     <section id="education" className="editorial-screen-rule">
-      <SectionHeading index="04">Education</SectionHeading>
+      <SectionHeading index="07">Education</SectionHeading>
 
       <div className="divide-y divide-[var(--grid-border-color)]">
         {education.map((edu, index) => (

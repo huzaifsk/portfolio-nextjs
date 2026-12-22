@@ -15,7 +15,7 @@ const navLinks = [
 
 export function PageWrapper({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh bg-[var(--grid-surface)] pb-24 font-mono text-[var(--grid-text-primary)]">
+    <div className="min-h-dvh bg-[var(--grid-surface)] pb-28 text-[var(--grid-text-primary)] sm:pb-24">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-none focus:border focus:border-[var(--grid-border-strong)] focus:bg-[var(--grid-surface)] focus:px-3 focus:py-2 focus:text-xs focus:uppercase focus:tracking-wider focus:text-[var(--grid-text-primary)]"
@@ -27,7 +27,7 @@ export function PageWrapper({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-3xl border-x border-[var(--grid-border-color)] md:max-w-4xl">
           <nav
             aria-label="Primary navigation"
-            className="flex h-11 items-stretch justify-between text-[11px] uppercase tracking-[0.1em]"
+            className="flex h-11 items-stretch justify-between font-mono text-[11px] uppercase tracking-[0.1em]"
           >
             <Link
               href="/"
@@ -84,7 +84,7 @@ export function PageWrapper({ children }: { children: ReactNode }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${personalData.name} on ${social.label}`}
-                    className="text-[var(--grid-text-secondary)] transition-colors duration-150 hover:text-[var(--grid-text-primary)]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-transparent text-[var(--grid-text-secondary)] transition-colors duration-150 hover:border-[var(--grid-border-color)] hover:text-[var(--grid-text-primary)]"
                   >
                     <SocialIcon aria-hidden="true" kind={social.kind} className="size-4" />
                   </Link>
@@ -97,13 +97,13 @@ export function PageWrapper({ children }: { children: ReactNode }) {
               className="grid grid-cols-2 gap-px bg-[var(--grid-border-color)] text-xs"
             >
               <div className="space-y-3 bg-[var(--grid-surface)] px-5 py-8 sm:px-6">
-                <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--grid-text-primary)]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--grid-text-primary)]">
                   Index
                 </p>
-                <ul className="space-y-2 text-[var(--grid-text-secondary)]">
+                <ul className="space-y-2 font-mono text-[var(--grid-text-secondary)]">
                   <li>
-                    <Link href="/#about" className="transition-colors hover:text-[var(--grid-text-primary)]">
-                      About
+                    <Link href="/#projects" className="transition-colors hover:text-[var(--grid-text-primary)]">
+                      Work
                     </Link>
                   </li>
                   <li>
@@ -112,8 +112,8 @@ export function PageWrapper({ children }: { children: ReactNode }) {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/#projects" className="transition-colors hover:text-[var(--grid-text-primary)]">
-                      Work
+                    <Link href="/#about" className="transition-colors hover:text-[var(--grid-text-primary)]">
+                      About
                     </Link>
                   </li>
                   <li>
@@ -125,10 +125,10 @@ export function PageWrapper({ children }: { children: ReactNode }) {
               </div>
 
               <div className="space-y-3 bg-[var(--grid-surface)] px-5 py-8 sm:px-6">
-                <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--grid-text-primary)]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--grid-text-primary)]">
                   Links
                 </p>
-                <ul className="space-y-2 text-[var(--grid-text-secondary)]">
+                <ul className="space-y-2 font-mono text-[var(--grid-text-secondary)]">
                   <li>
                     <a
                       href="/Huzaif_Shaikh_Resume.pdf"
@@ -170,7 +170,7 @@ export function PageWrapper({ children }: { children: ReactNode }) {
             </nav>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--grid-border-color)] px-5 py-3.5 text-[11px] uppercase tracking-[0.1em] text-[var(--grid-text-secondary)] sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--grid-border-color)] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--grid-text-secondary)] sm:px-8">
             <span>&copy; 2026 {personalData.name}</span>
             <span>{personalData.location} &middot; Mobula Birostris Glyph Field</span>
           </div>

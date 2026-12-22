@@ -1,4 +1,5 @@
 import { Contact } from "@/components/Contact";
+import { Achievements } from "@/components/Achievements";
 import { BlogList } from "@/components/BlogList";
 import { Education } from "@/components/Education";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
@@ -170,15 +171,17 @@ export default function Home() {
       <SectionDivider />
       <Overview />
       <SectionDivider />
-      <Skills />
+      <ProjectsGrid />
       <SectionDivider />
       <ExperienceTimeline />
       <SectionDivider />
-      <Education />
+      <Achievements />
       <SectionDivider />
-      <ProjectsGrid />
+      <Skills />
       <SectionDivider />
       <BlogList posts={recentPosts} totalCount={allPosts.length} />
+      <SectionDivider />
+      <Education />
       <SectionDivider />
       <Contact />
     </>

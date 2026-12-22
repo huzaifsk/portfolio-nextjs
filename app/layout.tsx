@@ -1,3 +1,4 @@
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -23,7 +24,7 @@ export default function RootLayout({
         actually needs first.
       */}
       <body
-        className={`${GeistMono.variable} font-mono antialiased bg-[var(--grid-surface)] text-[var(--grid-text-primary)]`}
+        className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased bg-[var(--grid-surface)] text-[var(--grid-text-primary)]`}
         suppressHydrationWarning
       >
         <ThemeProvider

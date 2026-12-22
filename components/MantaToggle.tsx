@@ -36,7 +36,7 @@ export function MantaToggle() {
           aria-label="Toggle ASCII manta"
           className={cn(
             buttonVariants({ variant: "ghost", size: "icon" }),
-            "size-12 sm:size-12 rounded-none",
+            "size-11 rounded-none",
             !enabled && "opacity-50"
           )}
         >
